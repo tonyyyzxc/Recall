@@ -1,3 +1,14 @@
+<?php
+// SIGNUP BACKEND TODO:
+// 1. Start a session and load the database connection from config.php.
+// 2. Set the form to submit using POST to this page, then handle that POST request.
+// 3. Read the submitted name, email, and password; trim and validate them server-side.
+// 4. Check whether the email is already registered using a prepared PDO statement.
+// 5. Hash the password with password_hash() before storing it; never save plain text.
+// 6. Insert the new account with a prepared PDO statement and handle database errors.
+// 7. On success, redirect to the login page (or sign in the new user); otherwise,
+//    set an error message to display. Escape displayed values and messages in HTML.
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
