@@ -1,13 +1,21 @@
 <?php
-// SIGNUP BACKEND TODO:
-// 1. Start a session and load the database connection from config.php.
-// 2. Set the form to submit using POST to this page, then handle that POST request.
-// 3. Read the submitted name, email, and password; trim and validate them server-side.
-// 4. Check whether the email is already registered using a prepared PDO statement.
-// 5. Hash the password with password_hash() before storing it; never save plain text.
-// 6. Insert the new account with a prepared PDO statement and handle database errors.
-// 7. On success, redirect to the login page (or sign in the new user); otherwise,
-//    set an error message to display. Escape displayed values and messages in HTML.
+
+require_once __DIR__ .'/../config.php';
+
+if($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = trim($_POST["name"] ?? '');
+    $email = strtolower(trim($_POST["email"] ?? ''));
+    $password = $_POST["password"] ?? '';
+    $confirm_password = $_POST["confirm-password"] ?? '';
+
+
+    if($name === ''){
+         $error[] = "Name is required!";   
+    } else if (!preg_match("/^[\p{L}][\p{L}\s'.-]{0,254}$/u", $name)) {
+        $error[] = "Name can only contain letters, spaces, apostrophes, periods, and one number";
+    }
+}
+    
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -19,14 +27,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="flex min-h-screen flex-col bg-[#F7F7F4] text-slate-900">
-    <main class="flex flex-1 flex-col items-center px-4 py-10 sm:justify-center sm:py-12">
+    <main class="flex flex-1 flex-col items-center justify-center px-4 py-4">
         <div class="my-auto w-full max-w-[340px]">
             <p class="flex items-center justify-center gap-2 text-2xl font-bold tracking-tight text-[#123B35]">
                 <span class="grid size-8 place-items-center rounded-lg bg-[#123B35] text-sm font-black text-[#D6F36A]" aria-hidden="true">R</span>
                 Recallio
             </p>
             <h1 class="mt-4 text-center text-2xl font-semibold text-[#123B35]">Create your account</h1>
-            <form class="mt-6 space-y-4">
+            <form class="mt-6 space-y-4" action="signup.php" method="post">
                 <div>
                     <label for="name" class="block text-sm font-semibold">Name</label>
                     <input id="name" name="name" type="text" required autocomplete="name" placeholder="Your name"
@@ -42,6 +50,12 @@
                 <div>
                     <label for="password" class="block text-sm font-semibold">Password</label>
                     <input id="password" name="password" type="password" required autocomplete="new-password" placeholder="Create a password"
+                           class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-[#123B35] focus:ring-4 focus:ring-[#123B35]/10">
+                </div>
+
+                 <div>
+                    <label for="confirm-password" class="block text-sm font-semibold">Confirm Password</label>
+                    <input id="confirm-password" name="confirm-password" type="password" required autocomplete="new-password" placeholder="Confirm Password"
                            class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-[#123B35] focus:ring-4 focus:ring-[#123B35]/10">
                 </div>
 
