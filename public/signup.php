@@ -2,20 +2,68 @@
 
 require_once __DIR__ .'/../config.php';
 
+$error = [];
+$name = '';
+$email = '';
+
 if($_SERVER["REQUEST_METHOD"] == "POST") {
     $name = trim($_POST["name"] ?? '');
     $email = strtolower(trim($_POST["email"] ?? ''));
     $password = $_POST["password"] ?? '';
     $confirm_password = $_POST["confirm-password"] ?? '';
 
-
     if($name === ''){
          $error[] = "Name is required!";   
     } else if (!preg_match("/^[\p{L}][\p{L}\s'.-]{0,254}$/u", $name)) {
         $error[] = "Name can only contain letters, spaces, apostrophes, periods, and one number";
+    }   
+
+    if(!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 255) {
+        $error[] = "Enter a valid email.";
+    }
+
+    $password_length = strlen($password);
+
+    if($password_length < 8){
+        $error[] = "Password must be at least 8 characters.";
+    } else if($password_length > 72) {
+        $error[] = "Password must be 72 characters or fewer.";
+    } else if (!preg_match('/[A-Za-z]/', $password) || !preg_match('/\d/', $password)){
+        $error[] = "Password must include at least 1 number and 1 letter";
+    }
+
+
+    if($password !== $confirm_password){
+        $error[] = "Password do not match.";
+    }
+
+    if(empty($error)) {
+        $stmt = $pdo -> prepare("SELECT user_id FROM users WHERE email = ? ");
+        $stmt -> execute([$email]);
+        if($stmt -> fetch()){
+            $error[] = "Email Already registered!";
+        }
+    }
+
+    if(empty($error)) {
+        try {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = $pdo -> prepare("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)");
+            $stmt -> execute([$name, $email, $hash]);
+
+            header("Location: login.php");
+            exit;
+        } catch (PDOException $e) {
+            if ($e -> getCode() === '23000'){
+                $error[] = "Email already registered";
+            } else {
+                error_log('Signup fail: ' . $e -> getMessage());
+                $error[] = "Something wrong please try again.";
+            }
+        }
     }
 }
-    
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
