@@ -82,6 +82,13 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
                 Recallio
             </p>
             <h1 class="mt-4 text-center text-2xl font-semibold text-[#123B35]">Create your account</h1>
+            <?php if (!empty($error)): ?>
+                <div class="mt-4 rounded-lg bg-red-50 p-3 test-sm text-red-700">
+                    <?php foreach ($error as $message): ?>
+                        <p><?= htmlspecialchars($message) ?></p>
+                    <?php endforeach; ?>    
+                </div>
+            <?php endif; ?>
             <form class="mt-6 space-y-4" action="signup.php" method="post">
                 <div>
                     <label for="name" class="block text-sm font-semibold">Name</label>
