@@ -1,14 +1,24 @@
 <?php
-// LOGIN BACKEND TODO:
-// 1. Start a session and load the database connection from config.php.
-// 2. Handle this page's POST request and read the submitted email and password.
-// 3. Validate the values on the server, even though the form has HTML validation.
-// 4. Find the account by email with a prepared PDO statement.
-// 5. Verify the submitted password with password_verify() against the stored hash.
-// 6. If valid, regenerate the session ID, store the user's ID in the session,
-//    and redirect to the signed-in page. Otherwise, set an error message to display.
-// 7. Escape any submitted values or messages when placing them back into HTML.
+require_once __DIR__ . '/../config.php';
+session_start();
+
+$error = [];
+
+if($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = trim($_POST["email"] ?? '');
+    $password = $_POST["password"] ?? '';
+
+    if($email === '' || $password === ''){
+        $error[] = "Email and password are required.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Please enter a valid email address.";
+    }
+    
+}
+
+
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
