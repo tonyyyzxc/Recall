@@ -3,6 +3,7 @@ require_once __DIR__ . '/../config.php';
 session_start();
 
 $error = [];
+$email = '';
 
 if($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST["email"] ?? '');
@@ -11,9 +12,17 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
     if($email === '' || $password === ''){
         $error[] = "Email and password are required.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = "Please enter a valid email address.";
+        $error[] = "Please enter a valid email address.";
     }
-    
+
+    /*
+     * TODO: Add login logic here.
+     *
+     * 1. Connect this form to the users table.
+     * 2. Look up the user by email.
+     * 3. Verify the submitted password with password_verify().
+     * 4. Start the authenticated session and redirect the user.
+     */
 }
 
 
@@ -35,10 +44,18 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
             <p class="flex items-center justify-center gap-2 text-2xl font-bold tracking-tight text-[#123B35]"><span class="grid size-8 place-items-center rounded-lg bg-[#123B35] text-sm font-black text-[#D6F36A]" aria-hidden="true">R</span>Recallio</p>
             <h1 class="mt-4 text-center text-2xl font-semibold text-[#123B35]">Sign in</h1>
 
+            <?php if (!empty($error)): ?>
+                <div class="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                    <?php foreach ($error as $message): ?>
+                        <p><?= htmlspecialchars($message) ?></p>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+
             <form action="login.php" method="POST" class="mt-6 space-y-4">
                 <div>
                     <label for="email" class="block text-sm font-semibold">Email address</label>
-                    <input id="email" name="email" type="email" required autocomplete="email"
+                    <input id="email" name="email" type="email" required autocomplete="email" value="<?= htmlspecialchars($email) ?>"
                            class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400
                                   focus:border-[#123B35] focus:ring-4 focus:ring-[#123B35]/10">
                 </div>
