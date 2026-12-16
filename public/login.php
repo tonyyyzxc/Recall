@@ -6,7 +6,7 @@ $error = [];
 $email = '';
 
 if($_SERVER["REQUEST_METHOD"] === "POST") {
-    $email = trim($_POST["email"] ?? '');
+    $email = strtolower(trim($_POST["email"] ?? ''));
     $password = $_POST["password"] ?? '';
 
     if($email === '' || $password === ''){
@@ -15,17 +15,32 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         $error[] = "Please enter a valid email address.";
     }
 
-    /*
-     * TODO: Add login logic here.
-     *
-     * 1. Connect this form to the users table.
-     * 2. Look up the user by email.
-     * 3. Verify the submitted password with password_verify().
-     * 4. Start the authenticated session and redirect the user.
-     */
+    if(empty($error)){
+
+    $sql = 'SELECT user_id, name, email, password_hash FROM users where email = :email LIMIT 1';
+
+    $stmt = $pdo -> prepare($sql);
+    $stmt -> execute(['email' => $email]);
+
+    $user = $stmt -> fetch(PDO::FETCH_ASSOC);
+
+    if(!$user || !password_verify($password, $user['password_hash'])){
+        $error[] = 'Invalid email or password.';
+    }
+ }
+
+ if(empty($error)){
+
+    session_regenerate_id(true);
+
+    $_SESSION['user_id'] = $user['user_id'];
+    $_SESSION['name'] = $user['name'];
+    $_SESSION['logged_in'] = true;
+
+    header('Location: dashboard.php');
+    exit;
+ }
 }
-
-
 ?>
 
 <!DOCTYPE html>
