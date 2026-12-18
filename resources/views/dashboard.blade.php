@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F7F7F4">
     <title>Recallio | Dashboard</title>
-    <link rel="stylesheet" href="assets/css/tailwind.css">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#F7F7F4] text-slate-900 antialiased">
     <!-- Static dashboard content; replace the sample values with PHP output. -->

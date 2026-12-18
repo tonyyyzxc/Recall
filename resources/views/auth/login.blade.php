@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F7F7F4">
     <title>Recallio | Login</title>
-    <link rel="stylesheet" href="{{ asset('assets/css/tailwind.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-screen flex-col bg-[#F7F7F4] text-slate-900">
     <main class="flex flex-1 flex-col items-center px-4 pt-12">
