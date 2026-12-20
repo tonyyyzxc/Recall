@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">Recall mark</title>
+  <desc id="desc">A coral four-point spark with a warm paper center.</desc>
+  <rect width="120" height="120" rx="28" fill="#242424"/>
+  <path d="M60 13c4.7 28.2 18.8 42.3 47 47-28.2 4.7-42.3 18.8-47 47-4.7-28.2-18.8-42.3-47-47 28.2-4.7 42.3-18.8 47-47Z" fill="#F46F61"/>
+  <circle cx="60" cy="60" r="10" fill="#FFF9F0"/>
+</svg>

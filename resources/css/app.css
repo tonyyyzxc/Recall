@@ -1,4 +1,6 @@
+@import url('https://api.fontshare.com/v2/css?f[]=gambetta@600&display=swap');
 @import 'tailwindcss';
+@import './landing.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -8,4 +10,16 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Gambetta', Georgia, 'Times New Roman', serif;
+    --animate-study-float: study-float 6s ease-in-out infinite;
+
+    @keyframes study-float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+    }
 }
