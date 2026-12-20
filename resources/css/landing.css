@@ -16,6 +16,33 @@
     height: auto;
 }
 
+.recall-landing .recall-brand-link {
+    position: relative;
+}
+
+.recall-landing .recall-brand-link[data-brand-kind="image"]::after {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle 34px at var(--brand-glow-x, 50%) var(--brand-glow-y, 50%),
+        rgb(96 165 250 / 100%),
+        rgb(37 99 235 / 90%) 35%,
+        transparent 100%
+    );
+    filter: drop-shadow(0 0 8px rgb(37 99 235 / 75%));
+    mask: var(--brand-mask-image) center / 100% 100% no-repeat;
+    -webkit-mask: var(--brand-mask-image) center / 100% 100% no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+    content: "";
+}
+
+.recall-landing .recall-brand-link.is-glowing[data-brand-kind="image"]::after,
+.recall-landing .recall-brand-link:focus-visible[data-brand-kind="image"]::after {
+    opacity: 1;
+}
+
 .landing-link-underline {
     background-image: linear-gradient(var(--recall-blue), var(--recall-blue));
     background-position: left bottom;
@@ -170,6 +197,10 @@
 
     .feature-intro-pending {
         opacity: 1;
+        transition: none;
+    }
+
+    .recall-landing .recall-brand-link[data-brand-kind="image"]::after {
         transition: none;
     }
 

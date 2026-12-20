@@ -61,6 +61,31 @@ if (landingHero && landingGrid) {
     });
 }
 
+const brandMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+document
+    .querySelectorAll(".recall-landing [data-brand-kind=image]")
+    .forEach((brand) => {
+        brand.addEventListener("pointermove", (event) => {
+            if (brandMotion.matches || event.pointerType === "touch") return;
+
+            const bounds = brand.getBoundingClientRect();
+            brand.style.setProperty(
+                "--brand-glow-x",
+                `${event.clientX - bounds.left}px`,
+            );
+            brand.style.setProperty(
+                "--brand-glow-y",
+                `${event.clientY - bounds.top}px`,
+            );
+            brand.classList.add("is-glowing");
+        });
+
+        brand.addEventListener("pointerleave", () => {
+            brand.classList.remove("is-glowing");
+        });
+    });
+
 const featureIntro = document.querySelector("[data-feature-intro]");
 const introMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 

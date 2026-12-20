@@ -20,8 +20,8 @@
 <body class="recall-landing bg-white text-[#111827] antialiased dark:bg-[#0f172a] dark:text-slate-100 motion-safe:transition-colors motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none">
     <header id="top" class="relative z-20 border-b border-[#111827]/10 bg-transparent dark:border-white/10 motion-safe:transition-colors motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none">
         <div class="mx-auto flex min-h-18 max-w-7xl flex-wrap items-center justify-between gap-y-2 px-5 py-2 sm:px-8 md:min-h-18 md:flex-nowrap md:gap-y-0 md:py-0">
-            <a href="#top" class="inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]" aria-label="Recall home">
-                <img src="{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}" width="132" height="61" alt="" class="block h-auto w-[108px] sm:w-[132px]">
+            <a href="#top" data-brand-kind="image" style="--brand-mask-image: url('{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}')" class="recall-brand-link inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]" aria-label="Recall home">
+                <img src="{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}" width="132" height="61" alt="" class="recall-brand-mark block h-auto w-[108px] sm:w-[132px]">
             </a>
             <nav aria-label="Main navigation" class="order-3 flex w-full items-center justify-between gap-1 text-[13px] font-semibold md:order-2 md:w-auto md:justify-start md:gap-4 md:text-sm">
                 <a href="#features" class="landing-link-underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">Features</a>
@@ -139,8 +139,8 @@
         <div class="mx-auto max-w-[1200px]">
             <div class="flex flex-col justify-between gap-12 sm:flex-row sm:gap-8">
                 <div class="max-w-sm">
-                    <a href="#top" aria-label="Recall home" class="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">
-                        <img src="{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}" width="150" height="69" alt="" class="block h-auto w-[150px]">
+                    <a href="#top" data-brand-kind="image" style="--brand-mask-image: url('{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}')" aria-label="Recall home" class="recall-brand-link inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">
+                        <img src="{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}" width="150" height="69" alt="" class="recall-brand-mark block h-auto w-[150px]">
                     </a>
                     <p class="mt-3 text-base text-[#475569] dark:text-slate-300">Stop rereading. Start recalling.</p>
                 </div>
