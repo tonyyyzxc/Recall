@@ -16,6 +16,19 @@
     height: auto;
 }
 
+.landing-link-underline {
+    background-image: linear-gradient(var(--recall-blue), var(--recall-blue));
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-size: 0 2px;
+    transition: background-size 180ms ease;
+}
+
+.landing-link-underline:hover,
+.landing-link-underline:focus-visible {
+    background-size: 100% 2px;
+}
+
 .recall-auth {
     font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 }
@@ -24,7 +37,26 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: #fff;
+}
+
+.landing-hero.is-grid-glowing .landing-grid::before,
+.landing-hero.is-grid-glowing .landing-grid::after {
+    opacity: 1;
+}
+
+.study-preview-card {
+    transition:
+        translate 180ms ease,
+        box-shadow 180ms ease,
+        filter 180ms ease;
+}
+
+.study-preview-card:hover {
+    translate: 0 -2px;
+    box-shadow:
+        0 0 0 1px rgb(37 99 235 / 22%),
+        0 0 20px rgb(37 99 235 / 30%),
+        0 6px 8px rgb(15 23 42 / 14%);
 }
 
 .landing-content {
@@ -32,23 +64,84 @@
     z-index: 2;
 }
 
+.feature-intro-pending {
+    opacity: 0;
+    transition: opacity 500ms ease;
+}
+
+.feature-intro-visible {
+    opacity: 1;
+}
+
 .landing-grid {
-    --landing-grid-size: clamp(30px, 3.2vw, 46px);
+    --landing-grid-size: clamp(20px, 1.8vw, 28px);
     position: absolute;
     z-index: 1;
     inset: 0;
     pointer-events: none;
     opacity: 0.6;
     background-image:
-        linear-gradient(to right, rgb(37 99 235 / 12%) 1.5px, transparent 1.5px),
-        linear-gradient(to bottom, rgb(37 99 235 / 12%) 1.5px, transparent 1.5px);
+        linear-gradient(to right, rgb(37 99 235 / 18%) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgb(37 99 235 / 18%) 1.5px, transparent 1.5px);
     background-size: var(--landing-grid-size) var(--landing-grid-size);
-    animation: landing-grid-drift 32s linear infinite;
+    animation:
+        landing-grid-drift 26s linear infinite,
+        landing-grid-blue-pulse 26s ease-in-out infinite;
+}
+
+.landing-grid::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle 190px at var(--landing-glow-x, 50%) var(--landing-glow-y, 50%),
+        rgb(37 99 235 / 40%),
+        rgb(37 99 235 / 16%) 45%,
+        transparent 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+    content: "";
+}
+
+.landing-grid::after {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgb(37 99 235 / 65%) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(37 99 235 / 65%) 1px, transparent 1px);
+    background-size: var(--landing-grid-size) var(--landing-grid-size);
+    background-position: inherit;
+    filter: drop-shadow(0 0 7px rgb(37 99 235 / 90%));
+    mask-image: radial-gradient(
+        circle 160px at var(--landing-glow-x, 50%) var(--landing-glow-y, 50%),
+        #000 0,
+        transparent 100%
+    );
+    -webkit-mask-image: radial-gradient(
+        circle 160px at var(--landing-glow-x, 50%) var(--landing-glow-y, 50%),
+        #000 0,
+        transparent 100%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+    content: "";
 }
 
 @keyframes landing-grid-drift {
     to {
         background-position: var(--landing-grid-size) var(--landing-grid-size);
+    }
+}
+
+@keyframes landing-grid-blue-pulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
     }
 }
 
@@ -59,6 +152,28 @@
 
     .landing-grid {
         animation: none;
+        transition: none;
+    }
+
+    .landing-grid::before,
+    .landing-grid::after {
+        transition: none;
+    }
+
+    .study-preview-card {
+        transition: none;
+    }
+
+    .study-preview-card:hover {
+        translate: none;
+    }
+
+    .feature-intro-pending {
+        opacity: 1;
+        transition: none;
+    }
+
+    .landing-link-underline {
         transition: none;
     }
 }

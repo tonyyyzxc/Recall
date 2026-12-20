@@ -16,7 +16,7 @@
             <a href="{{ url('/') }}" class="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]" aria-label="Recall home">
                 <span class="font-display text-3xl font-semibold tracking-tight">Recall</span>
             </a>
-            <p class="mt-2 text-sm text-slate-600">Turn your notes into recall.</p>
+            <p class="mt-2 text-sm text-slate-600">Stop rereading. Start recalling.</p>
             <h1 class="mt-8 text-2xl font-bold tracking-tight">Create your account</h1>
 
             @if ($errors->any())
