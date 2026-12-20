@@ -55,9 +55,9 @@
 
             <div class="landing-content mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[0.88fr_1.12fr] lg:gap-14 lg:py-12">
                 <div class="max-w-xl">
-                    <p class="mb-5 text-sm font-bold text-[#2563EB]">Recall for students</p>
-                    <h1 class="text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl">AI study companion for students</h1>
-                    <p class="mt-6 text-2xl font-semibold leading-tight sm:text-3xl">Stop rereading. Start recalling.</p>
+                    <p class="mb-5 text-sm font-bold text-[#2563EB]">An investment in knowledge pays the best interest.</p>
+                    <h1 class="text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl">Reading feels like learning. Recall proves it,</h1>
+                    <p class="mt-6 text-2xl font-semibold leading-tight sm:text-3xl">one question at a time.</p>
                     <p class="mt-4 max-w-lg text-base leading-7 text-[#4B5563] sm:text-lg sm:leading-8 dark:text-slate-300 motion-safe:transition-colors motion-safe:duration-500 motion-reduce:transition-none">
                         Turn lecture notes, textbooks, PDFs and class handouts into summaries, highlighted key ideas and active-recall quizzes.
                     </p>
