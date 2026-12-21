@@ -57,7 +57,49 @@
 }
 
 .recall-auth {
+    --recall-blue: #2563eb;
     font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    isolation: isolate;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.recall-auth::before {
+    position: fixed;
+    z-index: -1;
+    inset: -32px;
+    background-image:
+        linear-gradient(to right, rgb(37 99 235 / 11%) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(37 99 235 / 11%) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: 0 0;
+    content: "";
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, transparent 0%, transparent 52%, #000 94%);
+    -webkit-mask-image: radial-gradient(ellipse at center, transparent 0%, transparent 52%, #000 94%);
+    animation: recall-blueprint-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes recall-blueprint-drift {
+    to {
+        background-position: 30px 30px;
+    }
+}
+
+.recall-auth-content {
+    animation: recall-auth-enter 180ms ease-out both;
+}
+
+@keyframes recall-auth-enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .landing-hero {
@@ -180,6 +222,14 @@
     .landing-grid {
         animation: none;
         transition: none;
+    }
+
+    .recall-auth::before {
+        animation: none;
+    }
+
+    .recall-auth-content {
+        animation: none;
     }
 
     .landing-grid::before,

@@ -12,6 +12,30 @@ class AuthTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_login_page_shows_the_sign_in_form_and_password_toggle(): void
+    {
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('Welcome back. Enter your details to continue.')
+            ->assertSee('name="email"', false)
+            ->assertSee('name="password"', false)
+            ->assertSee('data-password-toggle', false)
+            ->assertSee('Continue with Google');
+    }
+
+    public function test_registration_page_shows_account_fields_and_password_requirements(): void
+    {
+        $response = $this->get(route('register'))
+            ->assertOk()
+            ->assertSee('Organize notes and practice what you learn.')
+            ->assertSee('name="name"', false)
+            ->assertSee('name="email"', false)
+            ->assertSee('name="password_confirmation"', false)
+            ->assertSee('Use at least 8 characters, including a letter and a number.');
+
+        $this->assertSame(2, substr_count($response->getContent(), 'data-password-toggle'));
+    }
+
     public function test_registration_stores_legacy_compatible_password_hash_and_authenticates(): void
     {
         $this->post(route('register.store'), [

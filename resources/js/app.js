@@ -1,5 +1,32 @@
 import "./bootstrap";
 
+document.querySelectorAll("[data-password-toggle]").forEach((passwordToggle) => {
+    const passwordField = document.getElementById(
+        passwordToggle.getAttribute("aria-controls"),
+    );
+
+    if (!passwordField) return;
+
+    const showIcon = passwordToggle.querySelector(
+        '[data-password-icon="show"]',
+    );
+    const hideIcon = passwordToggle.querySelector(
+        '[data-password-icon="hide"]',
+    );
+
+    passwordToggle.addEventListener("click", () => {
+        const isVisible = passwordField.type === "text";
+        passwordField.type = isVisible ? "password" : "text";
+        passwordToggle.setAttribute("aria-pressed", String(!isVisible));
+        passwordToggle.setAttribute(
+            "aria-label",
+            isVisible ? "Show password" : "Hide password",
+        );
+        showIcon?.classList.toggle("hidden", !isVisible);
+        hideIcon?.classList.toggle("hidden", isVisible);
+    });
+});
+
 const backToTop = document.querySelector("[data-back-to-top]");
 
 if (backToTop) {
