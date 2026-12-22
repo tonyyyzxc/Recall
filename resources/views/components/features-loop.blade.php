@@ -62,7 +62,7 @@
                 <p data-loop-hint class="text-sm font-medium text-[#64748B] dark:text-slate-400">Select a feature or play the loop to follow the flow.</p>
                 <p data-feature-explanation aria-live="polite" class="mt-1 min-h-6 text-sm font-semibold text-slate-700 dark:text-slate-200"></p>
             </div>
-            <button type="button" data-loop-toggle aria-pressed="false" class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#BFDBFE] px-5 text-sm font-semibold text-[#2563EB] motion-safe:transition-colors hover:bg-[#EFF6FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/10 motion-reduce:transition-none">Play loop</button>
+            <button type="button" data-loop-toggle aria-pressed="false" class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#BFDBFE] px-5 text-sm font-semibold text-[#2563EB] motion-safe:transition-colors hover:bg-[#EFF6FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/10 min-[900px]:hidden motion-reduce:transition-none">Play loop</button>
         </div>
     </div>
 </section>

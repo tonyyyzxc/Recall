@@ -25,7 +25,6 @@
             </a>
             <nav aria-label="Main navigation" class="order-3 flex w-full items-center justify-between gap-1 text-[13px] font-semibold md:order-2 md:w-auto md:justify-start md:gap-4 md:text-sm">
                 <a href="#features" class="landing-link-underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">Features</a>
-                <a href="#how-it-works" class="landing-link-underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">How it works?</a>
                 <a href="{{ route('login') }}" class="inline-flex min-h-9 items-center justify-center rounded-full px-3 text-[#2563EB] transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:hover:bg-white/10 motion-reduce:transition-none">Sign in</a>
                 <a href="{{ route('register') }}" class="inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-full bg-[#2563EB] px-3 text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] motion-reduce:transition-none">Create account</a>
             </nav>
@@ -147,7 +146,6 @@
                 <nav aria-label="Footer" class="grid grid-cols-2 gap-x-12 gap-y-8 sm:grid-cols-3 sm:gap-x-16">
                     <div>
                         <h2 class="mb-3 text-sm font-bold">Product</h2>
-                        <a href="#" class="landing-link-underline block w-fit py-1 text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300">How it works?</a>
                         <a href="#" class="landing-link-underline block w-fit py-1 text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300">Features</a>
                     </div>
                     <div>
