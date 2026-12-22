@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="56" viewBox="0 0 162 56" role="img" aria-label="Groq API, planned">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C2410C"/>
+      <stop offset="1" stop-color="#FB923C"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="162" height="56" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="162" height="56" fill="url(#bg)"/>
+    <circle cx="150" cy="4" r="34" fill="#fff" opacity=".12"/>
+    <circle cx="8" cy="56" r="22" fill="#000" opacity=".06"/>
+  </g>
+  <rect x=".75" y=".75" width="160.5" height="54.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/>
+  <rect x="12" y="12" width="32" height="32" rx="10" fill="#fff" fill-opacity=".2"/>
+  <g transform="translate(16 16)" fill="#fff">
+    <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>
+  </g>
+  <text x="54" y="25" fill="#fff" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700">Groq API</text>
+  <text x="54" y="40" fill="#fff" fill-opacity=".85" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600">Planned · AI</text>
+</svg>

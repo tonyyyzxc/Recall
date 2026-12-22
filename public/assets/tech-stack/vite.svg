@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="56" viewBox="0 0 120 56" role="img" aria-label="Vite 8">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5B4BFF"/>
+      <stop offset="1" stop-color="#C084FC"/>
+    </linearGradient>
+    <clipPath id="clip"><rect width="120" height="56" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="120" height="56" fill="url(#bg)"/>
+    <circle cx="108" cy="4" r="34" fill="#fff" opacity=".10"/>
+    <circle cx="8" cy="56" r="22" fill="#000" opacity=".06"/>
+  </g>
+  <rect x="30" y="2" width="60" height="6" rx="3" fill="#FFEA83" opacity=".85"/>
+  <rect x=".75" y=".75" width="118.5" height="54.5" rx="15.25" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/>
+  <rect x="12" y="12" width="32" height="32" rx="10" fill="#fff" fill-opacity=".2"/>
+  <g transform="translate(16 16)" fill="#fff">
+    <path d="M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z"/>
+  </g>
+  <text x="54" y="25" fill="#fff" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700">Vite</text>
+  <text x="54" y="40" fill="#fff" fill-opacity=".85" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600">v8</text>
+</svg>
