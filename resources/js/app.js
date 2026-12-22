@@ -1,4 +1,5 @@
 import "./bootstrap";
+import "./recall";
 
 document.querySelectorAll("[data-password-toggle]").forEach((passwordToggle) => {
     const passwordField = document.getElementById(

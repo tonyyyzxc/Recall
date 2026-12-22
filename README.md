@@ -33,6 +33,6 @@ Reading feels like learning, but rereading notes is passive and easy to forget. 
 
 ## Status
 
-Recall is in early development. The landing page, authentication, and dashboard UI are in place. Next up: document upload and parsing, AI-generated summaries and quizzes, and persistent study tracking.
+Recall is in early development. The landing page, authentication, dashboard, subjects, topics, notes, quizzes, progress, review, and Groq-backed Ask Recall are in place. Notes in TXT and Markdown are split into sections; PDF, PPTX, and DOCX uploads are stored but text extraction is not implemented yet. Groq AI features need `GROQ_API_KEY`; without it the app shows a clear message instead of calling the AI.
 
 ---
