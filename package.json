@@ -10,16 +10,16 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/tonyyyzxc/quiz-app.git"
+        "url": "git+https://github.com/tonyyyzxc/Recall.git"
     },
     "keywords": [],
     "author": "",
-    "license": "ISC",
+    "license": "AGPL-3.0-only",
     "type": "commonjs",
     "bugs": {
-        "url": "https://github.com/tonyyyzxc/quiz-app/issues"
+        "url": "https://github.com/tonyyyzxc/Recall/issues"
     },
-    "homepage": "https://github.com/tonyyyzxc/quiz-app#readme",
+    "homepage": "https://github.com/tonyyyzxc/Recall#readme",
     "devDependencies": {
         "@tailwindcss/cli": "^4.3.5",
         "@tailwindcss/vite": "^4.3.5",
