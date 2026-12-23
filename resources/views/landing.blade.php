@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#FFFFFF">
-    <meta name="description" content="Recall turns study notes and documents into summaries, key ideas and active-recall quizzes for students.">
+    <meta name="description" content="Recall turns your notes into short summaries, key ideas, and active-recall quizzes for students.">
     <meta property="og:title" content="Recall: AI study companion for students">
-    <meta property="og:description" content="Turn study notes and documents into summaries, key ideas and active-recall quizzes.">
+    <meta property="og:description" content="Turn your notes into short summaries, key ideas, and active-recall quizzes.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
     <meta name="page-type" content="software">
@@ -58,7 +58,7 @@
                     <h1 class="text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl">Reading feels like learning. Recall proves it,</h1>
                     <p class="mt-6 text-2xl font-semibold leading-tight sm:text-3xl">one question at a time.</p>
                     <p class="mt-4 max-w-lg text-base leading-7 text-[#4B5563] sm:text-lg sm:leading-8 dark:text-slate-300 motion-safe:transition-colors motion-safe:duration-500 motion-reduce:transition-none">
-                        Turn lecture notes, textbooks, PDFs and class handouts into summaries, highlighted key ideas and active-recall quizzes.
+                        Turn your notes into short summaries, key ideas, and active-recall quizzes.
                     </p>
                 </div>
 
@@ -76,7 +76,7 @@
                     <p class="mb-4 text-sm font-bold text-[#2563EB]">How Recall works</p>
                     <h2 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">From study material to recall practice</h2>
                     <p class="mt-5 text-base leading-7 text-[#4B5563] sm:text-lg sm:leading-8 dark:text-slate-300 motion-safe:transition-colors motion-safe:duration-500 motion-reduce:transition-none">
-                        Keep the original material in view while you review ideas and practice what you have learned.
+                        Keep your note text in view while you review ideas and practice what you have learned.
                     </p>
                 </div>
 
@@ -87,43 +87,43 @@
 
                         <ol class="relative grid gap-8 lg:grid-cols-5 lg:gap-0">
                             <li>
-                                <button type="button" data-timeline-step data-detail="Add your files and group them by course." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
+                                <button type="button" data-timeline-step data-detail="Create a subject and upload your notes so everything stays together." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
                                     <span aria-hidden="true" class="absolute left-0 top-[6px] size-[18px] rounded-full border-[3px] border-[#2563EB] bg-white motion-safe:transition-colors group-aria-pressed:bg-[#2563EB] group-aria-pressed:scale-110 motion-reduce:transition-none dark:bg-[#0f172a] lg:top-0"></span>
                                     <span class="text-3xl font-extrabold text-[#2563EB]">01</span>
                                     <span class="mt-2 text-lg font-bold text-[#0f172a] dark:text-slate-100">Organize by subject</span>
-                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Group files and quizzes by course, so each topic has a clear home.</span>
+                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Keep notes and quizzes in one subject, with topics for finer focus.</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" data-timeline-step data-detail="Recall reads your notes, textbooks, and handouts." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
+                                <button type="button" data-timeline-step data-detail="Recall reads text from TXT and Markdown notes; PDF, PPTX, and DOCX extraction is coming soon." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
                                     <span aria-hidden="true" class="absolute left-0 top-[6px] size-[18px] rounded-full border-[3px] border-[#2563EB] bg-white motion-safe:transition-colors group-aria-pressed:bg-[#2563EB] group-aria-pressed:scale-110 motion-reduce:transition-none dark:bg-[#0f172a] lg:top-0"></span>
                                     <span class="text-3xl font-extrabold text-[#2563EB]">02</span>
-                                    <span class="mt-2 text-lg font-bold text-[#0f172a] dark:text-slate-100">Open your material</span>
-                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Work from notes, textbooks, PDFs, and class handouts.</span>
+                                    <span class="mt-2 text-lg font-bold text-[#0f172a] dark:text-slate-100">Open a note</span>
+                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Read the extracted text from your TXT or Markdown notes.</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" data-timeline-step data-detail="Key terms and passages are brought forward beside the source." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
+                                <button type="button" data-timeline-step data-detail="Summaries and key ideas are generated from your note and cited back to it." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
                                     <span aria-hidden="true" class="absolute left-0 top-[6px] size-[18px] rounded-full border-[3px] border-[#2563EB] bg-white motion-safe:transition-colors group-aria-pressed:bg-[#2563EB] group-aria-pressed:scale-110 motion-reduce:transition-none dark:bg-[#0f172a] lg:top-0"></span>
                                     <span class="text-3xl font-extrabold text-[#2563EB]">03</span>
                                     <span class="mt-2 text-lg font-bold text-[#0f172a] dark:text-slate-100">Review key ideas</span>
-                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Read summaries, key terms, and important passages beside the source.</span>
+                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Read summaries and key ideas beside your note, each cited to its source.</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" data-timeline-step data-detail="Quizzes are built from your own material." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
+                                <button type="button" data-timeline-step data-detail="Quizzes are generated from your own note text." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
                                     <span aria-hidden="true" class="absolute left-0 top-[6px] size-[18px] rounded-full border-[3px] border-[#2563EB] bg-white motion-safe:transition-colors group-aria-pressed:bg-[#2563EB] group-aria-pressed:scale-110 motion-reduce:transition-none dark:bg-[#0f172a] lg:top-0"></span>
                                     <span class="text-3xl font-extrabold text-[#2563EB]">04</span>
                                     <span class="mt-2 text-lg font-bold text-[#0f172a] dark:text-slate-100">Practice recall</span>
-                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Create multiple-choice and identification quizzes from your material.</span>
+                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Create multiple-choice and identification quizzes from your notes.</span>
                                 </button>
                             </li>
                             <li>
-                                <button type="button" data-timeline-step data-detail="Use sessions, streaks, and accuracy to decide what to revisit." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
+                                <button type="button" data-timeline-step data-detail="Use accuracy, study time, and due topics to decide what to review next." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
                                     <span aria-hidden="true" class="absolute left-0 top-[6px] size-[18px] rounded-full border-[3px] border-[#2563EB] bg-white motion-safe:transition-colors group-aria-pressed:bg-[#2563EB] group-aria-pressed:scale-110 motion-reduce:transition-none dark:bg-[#0f172a] lg:top-0"></span>
                                     <span class="text-3xl font-extrabold text-[#2563EB]">05</span>
                                     <span class="mt-2 text-lg font-bold text-[#0f172a] dark:text-slate-100">Track progress</span>
-                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">See your consistency through sessions, streaks, and quiz accuracy.</span>
+                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">See your day streak, quiz accuracy, and study time, then revisit due topics.</span>
                                 </button>
                             </li>
                         </ol>
@@ -134,42 +134,6 @@
         </section>
     </main>
 
-    <footer class="border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-14 text-[#0f172a] sm:px-8 sm:py-16 dark:border-white/10 dark:bg-[#111827] dark:text-slate-100 motion-safe:transition-colors motion-safe:duration-500 motion-reduce:transition-none">
-        <div class="mx-auto max-w-[1200px]">
-            <div class="flex flex-col justify-between gap-12 sm:flex-row sm:gap-8">
-                <div class="max-w-sm">
-                    <a href="#top" data-brand-kind="image" style="--brand-mask-image: url('{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}')" aria-label="Recall home" class="recall-brand-link inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">
-                        <img src="{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}" width="150" height="69" alt="" class="recall-brand-mark block h-auto w-[150px]">
-                    </a>
-                    <p class="mt-3 text-base text-[#475569] dark:text-slate-300">Stop rereading. Start recalling.</p>
-                </div>
-                <nav aria-label="Footer" class="grid grid-cols-2 gap-x-12 gap-y-8 sm:grid-cols-3 sm:gap-x-16">
-                    <div>
-                        <h2 class="mb-3 text-sm font-bold">Product</h2>
-                        <a href="#" class="landing-link-underline block w-fit py-1 text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300">Features</a>
-                    </div>
-                    <div>
-                        <h2 class="mb-3 text-sm font-bold">Company</h2>
-                        <a href="#" class="landing-link-underline block w-fit py-1 text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300">About us</a>
-                        <a href="#" class="landing-link-underline block w-fit py-1 text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300">GitHub</a>
-                    </div>
-                    <div>
-                        <h2 class="mb-3 text-sm font-bold">Legal</h2>
-                        <a href="#" class="landing-link-underline block w-fit py-1 text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300">Privacy</a>
-                        <a href="#" class="landing-link-underline block w-fit py-1 text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300">Terms</a>
-                    </div>
-                </nav>
-            </div>
-            <div class="mt-12 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-5 text-sm text-[#64748B] dark:border-white/10 dark:text-slate-400">
-                <p>© {{ date('Y') }} Recall</p>
-                <p>Developed By tonyyyzxc_</p>
-            </div>
-        </div>
-    </footer>
-    <a href="#top" data-back-to-top aria-label="Back to top" aria-hidden="true" tabindex="-1" class="pointer-events-none invisible fixed bottom-5 right-5 z-50 inline-flex size-12 translate-y-2 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-[0_8px_24px_rgba(37,99,235,0.3)] opacity-0 motion-safe:transition motion-safe:duration-200 motion-safe:ease-out hover:-translate-y-0.5 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-reduce:transition-none">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5">
-            <path d="M12 19V5m-7 7 7-7 7 7"/>
-        </svg>
-    </a>
+    @include('partials.landing-footer')
 </body>
 </html>
