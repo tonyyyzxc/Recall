@@ -1,9 +1,9 @@
 @php
     $features = [
-        ['number' => '01', 'title' => 'Organize by subject', 'description' => 'Group study files and quizzes by course, so each topic has a clear home.', 'detail' => 'Give every course a clear home for its files and quizzes.', 'icon' => 'folder', 'step' => 1],
-        ['number' => '02', 'title' => 'Summarize and highlight', 'description' => 'Get short summaries, key terms, and important passages beside the original document.', 'detail' => 'Bring the most useful ideas forward beside the source.', 'icon' => 'lines', 'step' => 2],
-        ['number' => '03', 'title' => 'Practice active recall', 'description' => 'Turn study material into multiple-choice or identification questions.', 'detail' => 'Test what you remember with questions from your material.', 'icon' => 'question', 'step' => 3],
-        ['number' => '04', 'title' => 'See your progress', 'description' => 'Review study sessions, streaks, and quiz accuracy to choose what to revisit.', 'detail' => 'Use your sessions, streaks, and accuracy to plan what comes next.', 'icon' => 'chart', 'step' => 4],
+        ['number' => '01', 'title' => 'Organize by subject', 'description' => 'Group notes and quizzes by subject, with optional topics for focus.', 'detail' => 'Keep notes and quizzes in one subject; tag topics to focus review.', 'icon' => 'folder', 'step' => 1],
+        ['number' => '02', 'title' => 'Summarize and explain', 'description' => 'Ask for a summary, key ideas, or a simpler explanation beside your note.', 'detail' => 'Each point is generated from your note and cited to its source.', 'icon' => 'lines', 'step' => 2],
+        ['number' => '03', 'title' => 'Practice active recall', 'description' => 'Generate multiple-choice and identification quizzes from your notes.', 'detail' => 'Test what you remember with questions written from your note text.', 'icon' => 'question', 'step' => 3],
+        ['number' => '04', 'title' => 'See your progress', 'description' => 'Track quiz accuracy, study time, and your day streak, then revisit due topics.', 'detail' => 'Use accuracy, study time, and due topics to plan what to review next.', 'icon' => 'chart', 'step' => 4],
     ];
 @endphp
 
@@ -12,7 +12,7 @@
         <header data-feature-intro class="mx-auto max-w-5xl text-center">
             <p class="mb-2 text-sm font-bold text-[#2563EB]">Features</p>
             <h2 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">A study loop built around your material</h2>
-            <p class="mx-auto mt-3 text-base leading-7 text-[#4B5563] sm:text-lg sm:leading-8 min-[900px]:whitespace-nowrap dark:text-slate-300">Keep your documents close, bring key ideas forward, and practice remembering what you learn.</p>
+            <p class="mx-auto mt-3 text-base leading-7 text-[#4B5563] sm:text-lg sm:leading-8 min-[900px]:whitespace-nowrap dark:text-slate-300">Keep your notes close, review cited summaries and key ideas, and practice what you learn.</p>
         </header>
 
         <div data-feature-loop class="relative mx-auto mt-6 max-w-[1200px]">
@@ -62,7 +62,7 @@
                 <p data-loop-hint class="text-sm font-medium text-[#64748B] dark:text-slate-400">Select a feature or play the loop to follow the flow.</p>
                 <p data-feature-explanation aria-live="polite" class="mt-1 min-h-6 text-sm font-semibold text-slate-700 dark:text-slate-200"></p>
             </div>
-            <button type="button" data-loop-toggle aria-pressed="false" class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#BFDBFE] px-5 text-sm font-semibold text-[#2563EB] motion-safe:transition-colors hover:bg-[#EFF6FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/10 motion-reduce:transition-none">Play loop</button>
+            <button type="button" data-loop-toggle aria-pressed="false" class="inline-flex min-h-11 items-center justify-center rounded-full border border-[#BFDBFE] px-5 text-sm font-semibold text-[#2563EB] motion-safe:transition-colors hover:bg-[#EFF6FF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/10 min-[900px]:hidden motion-reduce:transition-none">Play loop</button>
         </div>
     </div>
 </section>

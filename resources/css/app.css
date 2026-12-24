@@ -1,6 +1,7 @@
 @import url('https://api.fontshare.com/v2/css?f[]=gambetta@600&display=swap');
 @import 'tailwindcss';
 @import './landing.css';
+@import './recall.css';
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 

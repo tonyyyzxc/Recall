@@ -28,11 +28,15 @@ Reading feels like learning, but rereading notes is passive and easy to forget. 
   <img alt="Vite 8" src="public/assets/tech-stack/vite.svg" height="56">
   <img alt="JavaScript" src="public/assets/tech-stack/javascript.svg" height="56">
   <img alt="PostgreSQL" src="public/assets/tech-stack/postgresql.svg" height="56">
-  <img alt="Groq API (planned)" src="public/assets/tech-stack/groq.svg" height="56">
+  <img alt="Groq API" src="public/assets/tech-stack/groq.svg" height="56">
 </p>
 
 ## Status
 
-Recall is in early development. The landing page, authentication, and dashboard UI are in place. Next up: document upload and parsing, AI-generated summaries and quizzes, and persistent study tracking.
+Recall is in early development, with the core study loop working end to end. The landing page, authentication, dashboard stats, subjects, topics, notes, quizzes, progress, review, and persistent Ask Recall chat are in place. Groq AI powers Ask Recall, topic explanations, note actions (summarize, key ideas, explain simpler), quiz generation, and answer checking, with answers citing excerpts from your notes.
 
----
+Notes in TXT and Markdown are split into sections; PDF, PPTX, and DOCX uploads are stored but text extraction is not implemented yet. Groq features need `GROQ_API_KEY`; without it the app shows a clear message instead of calling the AI. Usage/quota management and the paid plan are not built yet.
+
+## License
+
+Recall is licensed under the [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`). If you modify Recall and make it available to users over a network, you must offer them the corresponding source code as required by the license.
