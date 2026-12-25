@@ -38,6 +38,7 @@ class ExampleTest extends TestCase
             ->assertSee('Track progress')
             ->assertSee('aria-pressed="false"', false)
             ->assertSee('© '.date('Y').' Recall')
+            ->assertSee('v'.config('app.version'))
             ->assertSee('Developed by '.$handle)
             ->assertDontSee('Developed By')
             ->assertSee('Back to top')
