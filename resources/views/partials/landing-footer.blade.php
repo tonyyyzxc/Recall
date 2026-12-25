@@ -50,7 +50,6 @@
             <p>© {{ date('Y') }} Recall · v{{ config('app.version') }}</p>
             <div class="flex flex-wrap items-center gap-x-5">
                 <a href="https://github.com/tonyyyzxc/Recall" target="_blank" rel="noopener noreferrer" class="landing-link-underline inline-flex min-h-11 items-center rounded-sm hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:hover:text-blue-400 [background-position:left_0_bottom_8px]">GitHub</a>
-                <p>Developed by tonyyyzxc</p>
             </div>
         </div>
     </div>

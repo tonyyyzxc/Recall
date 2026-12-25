@@ -9,7 +9,6 @@ class ExampleTest extends TestCase
     public function test_the_root_shows_the_landing_page(): void
     {
         $githubUrl = 'https://github.com/tonyyyzxc/Recall';
-        $handle = str_replace(['https://github.com/', '/Recall'], '', $githubUrl);
 
         $this->get('/')
             ->assertOk()
@@ -39,8 +38,7 @@ class ExampleTest extends TestCase
             ->assertSee('aria-pressed="false"', false)
             ->assertSee('© '.date('Y').' Recall')
             ->assertSee('v'.config('app.version'))
-            ->assertSee('Developed by '.$handle)
-            ->assertDontSee('Developed By')
+            ->assertDontSee('Developed by')
             ->assertSee('Back to top')
             ->assertSee('data-back-to-top', false)
             ->assertSee('id="top"', false)
