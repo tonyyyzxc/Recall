@@ -50,6 +50,8 @@ class ExampleTest extends TestCase
             ->assertSee('Sign in')
             ->assertSee('href="'.url('/').'#features"', false)
             ->assertSee('href="'.url('/').'#how-it-works"', false)
+            ->assertSee('href="'.route('docs').'"', false)
+            ->assertSee('Docs')
             ->assertSee('href="'.route('login').'"', false)
             ->assertSee('href="'.route('register').'"', false)
             ->assertSee('href="'.route('privacy').'"', false)

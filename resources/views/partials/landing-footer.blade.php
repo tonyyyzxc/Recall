@@ -17,6 +17,9 @@
                         <li>
                             <a href="{{ url('/') }}#how-it-works" class="landing-link-underline inline-flex min-h-11 items-center rounded-sm text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300 dark:hover:text-blue-400 [background-position:left_0_bottom_8px]">How it works</a>
                         </li>
+                        <li>
+                            <a href="{{ route('docs') }}" class="landing-link-underline inline-flex min-h-11 items-center rounded-sm text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300 dark:hover:text-blue-400 [background-position:left_0_bottom_8px]">Docs</a>
+                        </li>
                     </ul>
                 </div>
                 <div>
