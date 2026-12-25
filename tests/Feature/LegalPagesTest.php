@@ -19,6 +19,9 @@ class LegalPagesTest extends TestCase
             ->assertSee('https://github.com/tonyyyzxc/Recall', false)
             ->assertSee('Back to home')
             ->assertSee('Back to top')
+            ->assertSee('data-theme-toggle', false)
+            ->assertSee("localStorage.getItem('recall-theme')", false)
+            ->assertSee('dark:bg-[#0f172a]', false)
             ->assertDontSee('href="#"', false);
     }
 
@@ -34,6 +37,9 @@ class LegalPagesTest extends TestCase
             ->assertSee('https://github.com/tonyyyzxc/Recall', false)
             ->assertSee('Back to home')
             ->assertSee('Back to top')
+            ->assertSee('data-theme-toggle', false)
+            ->assertSee("localStorage.getItem('recall-theme')", false)
+            ->assertSee('dark:bg-[#0f172a]', false)
             ->assertDontSee('href="#"', false);
     }
 }

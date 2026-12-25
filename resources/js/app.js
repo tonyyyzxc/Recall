@@ -171,9 +171,15 @@ if (themeToggle) {
     };
 
     setTheme(root.dataset.theme === "dark");
-    themeToggle.addEventListener("click", () =>
-        setTheme(root.dataset.theme !== "dark"),
-    );
+    themeToggle.addEventListener("click", () => {
+        const next = root.dataset.theme !== "dark";
+        setTheme(next);
+        try {
+            localStorage.setItem("recall-theme", next ? "dark" : "light");
+        } catch (error) {
+            // ignore storage failures
+        }
+    });
 }
 
 const featureLoop = document.querySelector("[data-feature-loop]");
