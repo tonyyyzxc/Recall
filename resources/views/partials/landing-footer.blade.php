@@ -17,6 +17,9 @@
                         <li>
                             <a href="{{ url('/') }}#how-it-works" class="landing-link-underline inline-flex min-h-11 items-center rounded-sm text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300 dark:hover:text-blue-400 [background-position:left_0_bottom_8px]">How it works</a>
                         </li>
+                        <li>
+                            <a href="{{ route('docs') }}" class="landing-link-underline inline-flex min-h-11 items-center rounded-sm text-sm text-[#475569] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-300 dark:hover:text-blue-400 [background-position:left_0_bottom_8px]">Docs</a>
+                        </li>
                     </ul>
                 </div>
                 <div>
@@ -44,10 +47,9 @@
             </nav>
         </div>
         <div class="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#E2E8F0] pt-5 text-sm text-[#64748B] dark:border-white/10 dark:text-slate-400">
-            <p>© {{ date('Y') }} Recall</p>
+            <p>© {{ date('Y') }} Recall · v{{ config('app.version') }}</p>
             <div class="flex flex-wrap items-center gap-x-5">
                 <a href="https://github.com/tonyyyzxc/Recall" target="_blank" rel="noopener noreferrer" class="landing-link-underline inline-flex min-h-11 items-center rounded-sm hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:hover:text-blue-400 [background-position:left_0_bottom_8px]">GitHub</a>
-                <p>Developed by tonyyyzxc</p>
             </div>
         </div>
     </div>

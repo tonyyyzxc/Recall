@@ -15,18 +15,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <title>Recall: AI study companion for students</title>
+    <script>
+        (function () {
+            try {
+                var forced = new URLSearchParams(window.location.search).get('theme');
+                var saved = localStorage.getItem('recall-theme');
+                var theme = (forced === 'dark' || forced === 'light') ? forced : saved;
+                document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+            } catch (error) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="recall-landing bg-white text-[#111827] antialiased dark:bg-[#0f172a] dark:text-slate-100 motion-safe:transition-colors motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:bg-[#2563EB] focus:px-4 focus:text-sm focus:font-semibold focus:text-white focus:shadow-sm focus:outline-2 focus:outline-offset-2 focus:outline-[#2563EB]">Skip to content</a>
     <header id="top" class="relative z-20 border-b border-[#111827]/10 bg-transparent dark:border-white/10 motion-safe:transition-colors motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none">
         <div class="mx-auto flex min-h-18 max-w-7xl flex-wrap items-center justify-between gap-y-2 px-5 py-2 sm:px-8 md:min-h-18 md:flex-nowrap md:gap-y-0 md:py-0">
             <a href="#top" data-brand-kind="image" style="--brand-mask-image: url('{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}')" class="recall-brand-link inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]" aria-label="Recall home">
                 <img src="{{ asset('assets/brand/recall-wordmark-italic-blue.svg') }}" width="132" height="61" alt="" class="recall-brand-mark block h-auto w-[108px] sm:w-[132px]">
             </a>
-            <nav aria-label="Main navigation" class="order-3 flex w-full items-center justify-between gap-1 text-[13px] font-semibold md:order-2 md:w-auto md:justify-start md:gap-4 md:text-sm">
-                <a href="#features" class="landing-link-underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]">Features</a>
-                <a href="{{ route('login') }}" class="inline-flex min-h-9 items-center justify-center rounded-full px-3 text-[#2563EB] transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:hover:bg-white/10 motion-reduce:transition-none">Sign in</a>
-                <a href="{{ route('register') }}" class="inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-full bg-[#2563EB] px-3 text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] motion-reduce:transition-none">Create account</a>
+            <nav aria-label="Main navigation" class="order-3 flex w-full items-center justify-end gap-3 md:order-2 md:w-auto md:gap-4">
+                <a href="#how-it-works" class="hidden min-h-11 items-center rounded-sm text-sm font-semibold text-[#4B5563] transition-colors hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] dark:text-slate-300 dark:hover:text-blue-400 motion-safe:duration-200 motion-reduce:transition-none md:inline-flex md:min-h-10">How it works</a>
+                <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-semibold text-[#111827] transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:bg-slate-200 dark:text-slate-100 dark:hover:bg-white/10 dark:active:bg-white/15 motion-safe:duration-200 motion-reduce:transition-none md:min-h-10">Sign in</a>
+                <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-sm shadow-blue-600/25 transition-colors hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] active:bg-[#1E40AF] motion-safe:duration-200 motion-reduce:transition-none md:min-h-10">Get started</a>
             </nav>
             <div class="order-2 flex items-center gap-2 md:order-3">
                 <button type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" class="relative inline-flex size-11 items-center justify-center rounded-full text-[#111827] transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-slate-100 dark:hover:bg-white/10 motion-safe:transition-colors motion-safe:duration-500 motion-reduce:transition-none">
@@ -48,7 +61,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="landing-hero bg-white dark:bg-[#0f172a] motion-safe:transition-colors motion-safe:duration-500 motion-safe:ease-in-out motion-reduce:transition-none">
             <div class="landing-grid" aria-hidden="true"></div>
 

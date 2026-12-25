@@ -37,6 +37,10 @@ Recall is in early development, with the core study loop working end to end. The
 
 Notes in TXT and Markdown are split into sections; PDF, PPTX, and DOCX uploads are stored but text extraction is not implemented yet. Groq features need `GROQ_API_KEY`; without it the app shows a clear message instead of calling the AI. Usage/quota management and the paid plan are not built yet.
 
+## Documentation
+
+Project docs live in [docs/](docs/README.md): product overview, architecture, roadmap and development phases, decisions, and workflow.
+
 ## License
 
 Recall is licensed under the [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`). If you modify Recall and make it available to users over a network, you must offer them the corresponding source code as required by the license.
