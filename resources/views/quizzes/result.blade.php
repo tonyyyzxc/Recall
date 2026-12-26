@@ -77,5 +77,15 @@
                 @endforeach
             </ol>
         </section>
+
+        <x-danger-zone description="Deleting this quiz permanently removes its questions, this result, and all attempts. Topic mastery stays.">
+            <x-delete-button
+                :action="route('quizzes.destroy', $quiz)"
+                :title="'Delete '.$quiz->title.'?'"
+                :message="'This permanently deletes the quiz with its questions and attempts. Topic mastery stays.'"
+                label="Delete quiz"
+                :aria-label="'Delete quiz '.$quiz->title"
+            />
+        </x-danger-zone>
     </div>
 @endsection

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\GroqException;
-use App\Models\Subject;
+use App\Models\ChatTurn;
 use App\Services\StudyAssistant;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,34 +16,31 @@ class AiController extends Controller
             'question' => ['required', 'string', 'max:2000'],
         ]);
 
+        $question = trim($validated['question']);
+        $user = $request->user();
+        $history = ChatTurn::recentFor($user)
+            ->map(fn (ChatTurn $turn) => [
+                'question' => $turn->question,
+                'response' => $turn->response,
+            ])
+            ->all();
+
         try {
-            $result = $assistant->answerQuestion($request->user(), trim($validated['question']));
+            $result = $assistant->chat($user, $question, $history);
         } catch (GroqException $exception) {
             return $this->error($exception);
         }
+
+        ChatTurn::record($user, $question, $result);
 
         return response()->json($result);
     }
 
-    public function askSubject(Request $request, Subject $subject, StudyAssistant $assistant): JsonResponse
+    public function clearChat(Request $request): JsonResponse
     {
-        abort_if($subject->user_id !== $request->user()->user_id, 404);
+        $request->user()->chatTurns()->delete();
 
-        $validated = $request->validate([
-            'question' => ['required', 'string', 'max:2000'],
-        ]);
-
-        try {
-            $result = $assistant->answerQuestion(
-                $request->user(),
-                trim($validated['question']),
-                subject: $subject,
-            );
-        } catch (GroqException $exception) {
-            return $this->error($exception);
-        }
-
-        return response()->json($result);
+        return response()->json(['cleared' => true]);
     }
 
     private function error(GroqException $exception): JsonResponse

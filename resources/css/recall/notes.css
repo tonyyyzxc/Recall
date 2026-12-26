@@ -1,0 +1,341 @@
+/* Notes */
+.rc-note-summary {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.rc-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rc-summary-overview,
+.rc-summary-paragraph {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.rc-summary-overview {
+    color: var(--rc-ink);
+}
+
+.rc-summary-heading {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rc-summary-heading:first-child {
+    margin-top: 0;
+}
+
+.rc-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+    overflow-wrap: anywhere;
+}
+
+.rc-summary-list-ordered {
+    list-style: decimal;
+}
+
+.rc-summary-overview .rc-cite,
+.rc-summary-paragraph .rc-cite,
+.rc-summary-list .rc-cite,
+.rc-summary-term dd .rc-cite {
+    margin-left: 4px;
+}
+
+.rc-summary-table-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rc-table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--rc-border);
+    border-radius: 10px;
+}
+
+.rc-table-scroll:focus-visible {
+    outline: 2px solid var(--rc-blue);
+    outline-offset: 2px;
+}
+
+.rc-summary-table {
+    width: 100%;
+    min-width: 360px;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.rc-summary-table th,
+.rc-summary-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--rc-border);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.rc-summary-table th {
+    background: var(--rc-tile);
+    font-weight: 600;
+}
+
+.rc-summary-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.rc-summary-table-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.rc-summary-table-sources .rc-cite {
+    margin-left: 0;
+}
+
+.rc-summary-terms-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.rc-summary-terms {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+
+.rc-summary-term {
+    padding: 8px 10px;
+    border: 1px solid var(--rc-border);
+    border-radius: 10px;
+    background: var(--rc-tile);
+}
+
+.rc-summary-term dt {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.rc-summary-term dd {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.rc-note-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rc-note-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rc-note-heading {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.rc-note-text {
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.rc-note-ai {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 28px;
+}
+
+.rc-help-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+}
+
+/* File rows and dropzone */
+.rc-file-rows {
+    display: flex;
+    flex-direction: column;
+}
+
+.rc-file-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rc-border);
+    color: inherit;
+    text-decoration: none;
+}
+
+.rc-file-rows li:last-child .rc-file-row {
+    border-bottom: 0;
+}
+
+.rc-file-row-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.rc-file-row-item:last-child {
+    border-bottom: 0;
+}
+
+.rc-file-row-item .rc-file-row {
+    flex: 1;
+    min-width: 0;
+    border-bottom: 0;
+}
+
+.rc-file-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--rc-tile);
+    color: var(--rc-muted);
+    flex-shrink: 0;
+}
+
+.rc-file-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rc-file-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rc-file-chevron {
+    width: 16px;
+    height: 16px;
+    color: var(--rc-dim);
+}
+
+.rc-dropzone {
+    padding: 22px 16px;
+    border: 1.5px dashed var(--rc-border);
+    border-radius: 12px;
+    background: var(--rc-tile);
+    text-align: center;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.rc-dropzone.is-dragover {
+    border-color: var(--rc-blue);
+    background: var(--rc-blue-soft);
+}
+
+.rc-dropzone-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.rc-dropzone-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--rc-blue-soft);
+    color: var(--rc-blue-text);
+}
+
+.rc-dropzone-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rc-file-error {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--rc-red-bg);
+    color: var(--rc-red);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.rc-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rc-file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--rc-border);
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.rc-file-item-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rc-file-status {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--rc-muted);
+}
+
+.rc-file-item.is-large {
+    border-color: var(--rc-red);
+    background: var(--rc-red-bg);
+}
+
+.rc-file-item.is-large .rc-file-status {
+    color: var(--rc-red);
+}
+

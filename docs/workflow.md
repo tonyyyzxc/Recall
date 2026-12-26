@@ -57,7 +57,7 @@ npm run build
 - Database tests run against SQLite in memory (`phpunit.xml`) with `RefreshDatabase`, so they do not touch PostgreSQL. AI tests never hit Groq: they use `Http::fake()` and set `config(['services.groq.key' => 'test-key'])` for configured paths.
 - `vendor/bin/pint --test` checks PHP formatting; run `vendor/bin/pint` to fix.
 - `npm run build` compiles CSS and JS with Vite and catches Tailwind or JavaScript errors.
-- Feature tests cover the landing page and docs links, authentication, dashboard, subjects and topics, notes and AI actions, quizzes and mastery, progress and review, and legal pages. Add or update tests for every behavior change.
+- Feature tests cover the landing page and docs links, authentication, dashboard, subjects and topics, notes and AI actions, quizzes and mastery, delete controls, progress and review, and legal pages. Add or update tests for every behavior change.
 
 ## Definition of done
 

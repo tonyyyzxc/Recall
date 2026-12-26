@@ -27,13 +27,14 @@
 
         <div class="rc-split-grid rc-split-grid-note">
             <section class="rc-card rc-pad" aria-labelledby="note-text-title">
+                @include('partials.note-summary')
                 <div class="rc-section-head">
                     <h2 id="note-text-title" class="rc-h2">Note text</h2>
                 </div>
                 @if ($note->sections->isEmpty())
                     <div class="rc-empty rc-empty-sm">
                         <p class="rc-empty-title">No text extracted yet.</p>
-                        <p class="rc-muted">PDF, PPTX, and DOCX extraction is coming soon. Plain text and Markdown notes are searchable right now.</p>
+                        <p class="rc-muted">No readable text was found. Scanned PDFs may need OCR; TXT, MD, PDF, PPTX, and DOCX with selectable text are supported.</p>
                     </div>
                 @else
                     <div class="rc-note-sections">
@@ -80,6 +81,16 @@
                 <div class="rc-ask-result" data-note-ai-result hidden></div>
             </aside>
         </div>
+
+        <x-danger-zone description="Deleting this note permanently removes its stored file, extracted sections, and source links on quiz questions. Quizzes and mastery stay.">
+            <x-delete-button
+                :action="route('notes.destroy', $note)"
+                :title="'Delete '.$note->title.'?'"
+                :message="'This permanently removes the note, its uploaded file, and its extracted sections. Quizzes and mastery stay.'"
+                label="Delete note"
+                :aria-label="'Delete note '.$note->title"
+            />
+        </x-danger-zone>
 
         @include('partials.quiz-modal', ['quizSubjects' => $quizSubjects, 'quizPreset' => $quizPreset])
     </div>

@@ -110,6 +110,21 @@ class NoteRetriever
         return 'pages '.$start.'-'.$end;
     }
 
+    public static function citationLabel(?string $note, ?int $start, ?int $end): string
+    {
+        $file = trim((string) $note);
+
+        if ($start === null && $end === null) {
+            $page = 'unknown page';
+        } else {
+            $start ??= $end;
+            $end ??= $start;
+            $page = $start === $end ? 'p. '.$start : 'pp. '.$start.'-'.$end;
+        }
+
+        return $file === '' ? $page : $file.' · '.$page;
+    }
+
     private function subjectQuery(Subject $subject): Builder
     {
         return NoteSection::query()

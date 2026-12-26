@@ -18,6 +18,11 @@ class Topic extends Model
         ];
     }
 
+    public function isSuggested(): bool
+    {
+        return in_array($this->status, ['pending', 'suggested'], true);
+    }
+
     public function subject(): BelongsTo
     {
         return $this->belongsTo(Subject::class);

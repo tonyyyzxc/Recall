@@ -10,7 +10,7 @@
             <span aria-current="page">{{ $quiz->title }}</span>
         </nav>
 
-        <header class="rc-page-head">
+        <header class="rc-page-head rc-head-row">
             <div>
                 <p class="rc-eyebrow">{{ $subject?->name }} · {{ ucfirst($quiz->difficulty) }}</p>
                 <h1 class="rc-h1">{{ $quiz->title }}</h1>
@@ -44,5 +44,15 @@
 
             <script type="application/json" data-quiz-data>@json($payload, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT)</script>
         @endif
+
+        <x-danger-zone description="Deleting this quiz permanently removes its questions and attempts. Topic mastery stays.">
+            <x-delete-button
+                :action="route('quizzes.destroy', $quiz)"
+                :title="'Delete '.$quiz->title.'?'"
+                :message="'This permanently deletes the quiz with its questions and attempts. Topic mastery stays.'"
+                label="Delete quiz"
+                :aria-label="'Delete quiz '.$quiz->title"
+            />
+        </x-danger-zone>
     </div>
 @endsection

@@ -16,17 +16,11 @@
             <div>
                 <p class="rc-eyebrow">{{ $subject->name }}</p>
                 <h1 class="rc-h1">{{ $topic->name }}</h1>
-                @if ($topic->status === 'pending')
-                    <span class="rc-pill rc-pill-amber">Pending approval</span>
+                @if ($topic->isSuggested())
+                    <span class="rc-pill rc-pill-blue">Suggested</span>
                 @endif
             </div>
             <div class="rc-head-actions">
-                @if ($topic->status === 'pending')
-                    <form method="POST" action="{{ route('topics.approve', $topic) }}">
-                        @csrf
-                        <button type="submit" class="rc-btn rc-btn-ghost">Approve topic</button>
-                    </form>
-                @endif
                 <button type="button" class="rc-btn rc-btn-primary" data-modal-open="create-quiz">
                     <x-icon name="sparkles" />
                     Quiz me on this
@@ -107,6 +101,16 @@
                 </section>
             </aside>
         </div>
+
+        <x-danger-zone description="Deleting this topic untags its note sections and quiz questions and removes its mastery.">
+            <x-delete-button
+                :action="route('topics.destroy', $topic)"
+                :title="'Delete '.$topic->name.'?'"
+                :message="'This removes the topic from this subject. Its sections and quiz questions become untagged and its mastery is deleted.'"
+                label="Delete topic"
+                :aria-label="'Delete topic '.$topic->name"
+            />
+        </x-danger-zone>
 
         @include('partials.quiz-modal', ['quizSubjects' => $quizSubjects, 'quizPreset' => $quizPreset])
     </div>

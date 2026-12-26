@@ -31,7 +31,7 @@ class ExampleTest extends TestCase
             ->assertSee('data-study-timeline', false)
             ->assertSee('Organize by subject')
             ->assertSee('Open a note')
-            ->assertSee('TXT or Markdown notes')
+            ->assertSee('PDF, PPTX, DOCX, TXT, or Markdown notes')
             ->assertSee('Review key ideas')
             ->assertSee('Practice recall')
             ->assertSee('Track progress')

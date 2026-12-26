@@ -108,11 +108,11 @@
                                 </button>
                             </li>
                             <li>
-                                <button type="button" data-timeline-step data-detail="Recall reads text from TXT and Markdown notes; PDF, PPTX, and DOCX extraction is coming soon." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
+                                <button type="button" data-timeline-step data-detail="Recall extracts text from TXT, Markdown, PDF, PPTX, and DOCX notes, with page or slide references where available." aria-pressed="false" class="group relative flex w-full flex-col items-start pl-9 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out motion-reduce:transition-none lg:pl-0 lg:pt-10">
                                     <span aria-hidden="true" class="absolute left-0 top-[6px] size-[18px] rounded-full border-[3px] border-[#2563EB] bg-white motion-safe:transition-colors group-aria-pressed:bg-[#2563EB] group-aria-pressed:scale-110 motion-reduce:transition-none dark:bg-[#0f172a] lg:top-0"></span>
                                     <span class="text-3xl font-extrabold text-[#2563EB]">02</span>
                                     <span class="mt-2 text-lg font-bold text-[#0f172a] dark:text-slate-100">Open a note</span>
-                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Read the extracted text from your TXT or Markdown notes.</span>
+                                    <span class="mt-2 text-base leading-7 text-[#475569] dark:text-slate-300">Read the extracted text from your PDF, PPTX, DOCX, TXT, or Markdown notes.</span>
                                 </button>
                             </li>
                             <li>

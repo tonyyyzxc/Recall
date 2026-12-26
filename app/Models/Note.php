@@ -19,7 +19,15 @@ class Note extends Model
         'size_bytes',
         'status',
         'page_count',
+        'summary',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'summary' => 'array',
+        ];
+    }
 
     public function user(): BelongsTo
     {

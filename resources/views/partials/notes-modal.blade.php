@@ -9,7 +9,7 @@
         <div class="rc-modal-head">
             <div>
                 <h2 id="add-notes-title" class="rc-h2">Add notes</h2>
-                <p class="rc-muted rc-small">Upload files for {{ $subject->name }}.</p>
+                <p class="rc-muted rc-small">Upload files for {{ $subject->name }}. With AI enabled, Recall summarizes each note and suggests topics.</p>
             </div>
             <button type="button" class="rc-icon-btn" data-modal-close aria-label="Close">
                 <x-icon name="x" />

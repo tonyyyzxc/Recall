@@ -11,7 +11,7 @@
             <p class="mt-5 max-w-2xl text-base leading-7 text-[#4B5563] dark:text-slate-300 sm:text-lg sm:leading-8">
                 What Recall stores, why it stores it, and how your notes are handled when you use AI features.
             </p>
-            <p class="mt-4 text-sm text-[#64748B] dark:text-slate-400">Last updated: December 23, 2026</p>
+            <p class="mt-4 text-sm text-[#64748B] dark:text-slate-400">Last updated: December 26, 2026</p>
         </div>
     </section>
 
@@ -22,6 +22,8 @@
                 <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-[#1E3A8A] marker:text-[#2563EB] dark:text-blue-100 dark:marker:text-blue-400">
                     <li>Recall stores the account details, study material, and progress needed to run the app.</li>
                     <li>When you use an AI feature, the relevant prompt and note excerpts are sent to Groq to generate a response.</li>
+                    <li>Ask Recall chat history is saved to your account until you clear it.</li>
+                    <li>You can delete individual subjects, topics, notes, and quizzes from inside the app.</li>
                     <li>Recall does not currently use advertising or third-party analytics trackers, and it does not sell your personal information.</li>
                 </ul>
             </div>
@@ -42,6 +44,7 @@
                         <li><strong class="font-semibold text-[#111827] dark:text-slate-100">Account details:</strong> your name, email address, and password. Passwords are stored as cryptographic hashes, not plain text.</li>
                         <li><strong class="font-semibold text-[#111827] dark:text-slate-100">Study content:</strong> subjects, topics, notes, uploaded files, extracted note text, generated summaries and explanations, quizzes, questions, and answers. Uploaded files and extracted text are tied to your account.</li>
                         <li><strong class="font-semibold text-[#111827] dark:text-slate-100">AI requests:</strong> questions or instructions you submit to AI features, together with the note excerpts, file names, topic names, or quiz details selected to answer them.</li>
+                        <li><strong class="font-semibold text-[#111827] dark:text-slate-100">Ask Recall chat history:</strong> questions you send to the global Ask Recall chat and the replies returned. They are saved to your account so the chat survives signing out or session expiry, and you can clear them from the chat panel at any time.</li>
                         <li><strong class="font-semibold text-[#111827] dark:text-slate-100">Messages:</strong> if you contact the developer, we receive whatever you choose to share. Public GitHub issues are visible to anyone.</li>
                     </ul>
 
@@ -58,7 +61,7 @@
                 <section aria-labelledby="how-we-use-information">
                     <h2 id="how-we-use-information" class="text-xl font-bold tracking-tight text-[#111827] dark:text-slate-100 sm:text-2xl">How we use information</h2>
                     <ul class="mt-3 list-disc space-y-2 pl-5 marker:text-[#2563EB] dark:marker:text-blue-400">
-                        <li><strong class="font-semibold text-[#111827] dark:text-slate-100">To provide Recall:</strong> create and authenticate accounts, store and organize notes, extract text from TXT and Markdown notes, generate AI study aids, check answers, and track mastery and progress.</li>
+                        <li><strong class="font-semibold text-[#111827] dark:text-slate-100">To provide Recall:</strong> create and authenticate accounts, store and organize notes, extract text from your notes, generate AI study aids, check answers, and track mastery and progress.</li>
                         <li><strong class="font-semibold text-[#111827] dark:text-slate-100">To run AI features:</strong> send the relevant prompt and note excerpts to Groq when you choose an AI action.</li>
                         <li><strong class="font-semibold text-[#111827] dark:text-slate-100">To keep Recall secure:</strong> detect misuse, prevent abuse, troubleshoot errors, and maintain service integrity.</li>
                         <li><strong class="font-semibold text-[#111827] dark:text-slate-100">To respond to you:</strong> answer questions and handle privacy requests.</li>
@@ -73,7 +76,7 @@
                         To generate a response, Recall sends the relevant request to Groq through its API from our server. That request can include your prompt, extracted note excerpts, file and topic names, and quiz question, correct answer, and the answer you submitted. It does not include your email address or password.
                     </p>
                     <p class="mt-3">
-                        Groq returns text that Recall may store with your notes or quiz results. Groq processes these requests under its own terms and privacy policy, and requests may be processed in a country other than yours.
+                        Groq returns text that Recall may store with your notes, quiz results, or Ask Recall chat history. Groq processes these requests under its own terms and privacy policy, and requests may be processed in a country other than yours.
                     </p>
                     <p class="mt-3">
                         AI output can be wrong, incomplete, or out of date. Review it against your source material before relying on it. Avoid uploading highly sensitive personal information or sending it to AI features.
@@ -101,9 +104,9 @@
 
                 <section aria-labelledby="retention-and-deletion">
                     <h2 id="retention-and-deletion" class="text-xl font-bold tracking-tight text-[#111827] dark:text-slate-100 sm:text-2xl">Retention and deletion</h2>
-                    <p class="mt-3">We keep account data and study content while your account is active and as needed to operate the service.</p>
+                    <p class="mt-3">We keep account data and study content while your account is active and as needed to operate the service. You can delete individual subjects, topics, notes, and quizzes from the app after confirming; deleting a subject also removes its notes' stored files, and clearing Ask Recall chat removes its saved history.</p>
                     <p class="mt-3">
-                        Recall does not yet offer self-service account deletion. To request deletion of your account or data, contact the developer through the GitHub repository below. We may ask you to verify that you own the account before acting on a request.
+                        Recall does not yet offer self-service account deletion. To request deletion of your account or other data, contact the developer through the GitHub repository below. We may ask you to verify that you own the account before acting on a request.
                     </p>
                     <p class="mt-3">
                         After deletion, data is removed from active systems, though residual copies may remain in routine backups or logs for a limited period or where retention is required by law. You can clear cookies and browser storage yourself at any time; doing so will sign you out.

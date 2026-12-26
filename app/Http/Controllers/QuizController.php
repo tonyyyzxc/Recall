@@ -209,6 +209,39 @@ class QuizController extends Controller
         return redirect()->route('quizzes.show', ['quiz' => $quiz->id, 'result' => $attempt->id]);
     }
 
+    public function destroy(Request $request, Quiz $quiz): RedirectResponse
+    {
+        $this->authorizeOwner($quiz, $request->user());
+
+        $quiz->delete();
+
+        return redirect()
+            ->route('quizzes.index')
+            ->with('status', 'Quiz deleted.');
+    }
+
+    public function destroyMany(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+        $validated = $request->validate([
+            'ids' => ['required', 'array', 'min:1'],
+            'ids.*' => ['integer', 'distinct'],
+        ]);
+
+        $quizzes = $user->quizzes()->whereIn('id', $validated['ids'])->get();
+        abort_if($quizzes->count() !== count($validated['ids']), 404);
+
+        foreach ($quizzes as $quiz) {
+            $quiz->delete();
+        }
+
+        $count = $quizzes->count();
+
+        return redirect()
+            ->route('quizzes.index')
+            ->with('status', $count === 1 ? 'Quiz deleted.' : "{$count} quizzes deleted.");
+    }
+
     private function authorizeOwner(Quiz $quiz, User $user): void
     {
         abort_if($quiz->user_id !== $user->user_id, 404);
