@@ -1,0 +1,334 @@
+/* Chat */
+.rc-chat {
+    display: flex;
+    flex-direction: column;
+    height: min(620px, calc(100vh - 112px));
+    min-height: 280px;
+    overflow: hidden;
+}
+
+.rc-global-chat {
+    position: fixed;
+    z-index: 60;
+    top: auto;
+    right: 24px;
+    bottom: 92px;
+    width: min(360px, calc(100vw - 32px));
+    height: min(620px, calc(100vh - 112px));
+    min-height: min(280px, calc(100vh - 112px));
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(18px) scale(0.98);
+    transform-origin: bottom right;
+    transition: opacity 180ms ease, transform 240ms ease, visibility 0s linear 240ms;
+}
+
+html.rc-chat-open .rc-global-chat {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+    transition-delay: 0s;
+}
+
+.rc-chat-toggle {
+    position: fixed;
+    z-index: 61;
+    right: 24px;
+    bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rc-blue);
+    color: #fff;
+    box-shadow: 0 8px 24px rgb(15 23 42 / 20%);
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+
+html.rc-chat-open .rc-chat-toggle {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.rc-chat-toggle:hover {
+    background: var(--rc-blue-hover);
+}
+
+.rc-chat-toggle .rc-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.rc-chat-toggle-close {
+    display: none;
+}
+
+html.rc-chat-open .rc-chat-toggle-open {
+    display: none;
+}
+
+html.rc-chat-open .rc-chat-toggle-close {
+    display: block;
+}
+
+.rc-chat-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.rc-chat-clear {
+    margin-left: auto;
+    align-self: flex-start;
+    padding: 5px 9px;
+    border: 1px solid var(--rc-border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--rc-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rc-chat-clear:hover {
+    background: var(--rc-tile);
+    color: var(--rc-ink);
+}
+
+.rc-chat-clear:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.rc-chat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--rc-blue-soft);
+    color: var(--rc-blue-text);
+    flex-shrink: 0;
+}
+
+.rc-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 18px;
+}
+
+.rc-bubble {
+    max-width: 88%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.rc-bubble p {
+    margin: 0;
+}
+
+.rc-bubble-ai {
+    align-self: flex-start;
+    background: var(--rc-tile);
+    color: var(--rc-ink);
+}
+
+.rc-bubble-note {
+    background: var(--rc-amber-bg);
+    color: var(--rc-amber);
+    font-weight: 600;
+}
+
+.rc-bubble-user {
+    align-self: flex-end;
+    background: var(--rc-blue);
+    color: #fff;
+}
+
+.rc-bubble-error {
+    align-self: flex-start;
+    background: var(--rc-red-bg);
+    color: var(--rc-red);
+    font-weight: 500;
+}
+
+.rc-answer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rc-bubble-enter {
+    animation: rc-bubble-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.rc-bubble-user.rc-bubble-enter {
+    transform-origin: bottom right;
+}
+
+.rc-bubble-ai.rc-bubble-enter {
+    transform-origin: bottom left;
+}
+
+.rc-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 20px;
+}
+
+.rc-typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.35;
+    animation: rc-typing 1.1s ease-in-out infinite;
+}
+
+.rc-typing-dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.rc-typing-dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes rc-bubble-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes rc-typing {
+    0%,
+    60%,
+    100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+.rc-claims {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rc-claim {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rc-claim p {
+    margin: 0;
+}
+
+.rc-chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px 14px;
+    border-top: 1px solid var(--rc-border);
+}
+
+.rc-chat-form .rc-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--rc-blue);
+    color: #fff;
+    cursor: pointer;
+}
+
+.rc-send:hover {
+    background: var(--rc-blue-hover);
+}
+
+.rc-send:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Ask boxes (note / inline results) */
+.rc-ask-form {
+    display: flex;
+    gap: 10px;
+}
+
+.rc-ask-form .rc-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-ask-result {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rc-border);
+    font-size: 13.5px;
+}
+
+.rc-ask-result .rc-claim {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.rc-ask-result .rc-claim:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.rc-ask-question {
+    font-weight: 600;
+    color: var(--rc-muted);
+    font-size: 12.5px;
+}
+
+.rc-ask-error {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--rc-red-bg);
+    color: var(--rc-red);
+    font-weight: 500;
+}
+

@@ -68,12 +68,34 @@ const renderAnswerContent = (data) => {
     const claims = Array.isArray(data.claims) ? data.claims : [];
 
     if (claims.length > 0) {
+        const reply = typeof data.reply === 'string' ? data.reply.trim() : '';
+        if (reply !== '') wrap.appendChild(el('p', 'rc-chat-reply', reply));
         wrap.appendChild(buildClaims(claims));
     } else {
         wrap.appendChild(el('p', '', data.answer || 'Your notes do not cover this question yet.'));
     }
 
     return wrap;
+};
+
+const buildTypingIndicator = () => {
+    const bubble = el('div', 'rc-bubble rc-bubble-ai rc-bubble-enter');
+    bubble.setAttribute('role', 'status');
+    const dots = el('span', 'rc-typing');
+    dots.setAttribute('aria-hidden', 'true');
+    for (let index = 0; index < 3; index++) {
+        dots.appendChild(el('span', 'rc-typing-dot'));
+    }
+    bubble.appendChild(dots);
+    bubble.appendChild(el('span', 'rc-sr-only', 'Recall is typing…'));
+    return bubble;
+};
+
+const syncChatClear = () => {
+    const clear = document.querySelector('[data-chat-clear]');
+    const messages = document.querySelector('[data-chat-messages]');
+    if (!clear || !messages) return;
+    clear.hidden = !messages.querySelector('.rc-bubble-user');
 };
 
 const applyThemeToggle = (button) => {
@@ -90,6 +112,43 @@ const applyThemeToggle = (button) => {
 };
 
 document.querySelectorAll('[data-recall-theme-toggle]').forEach(applyThemeToggle);
+
+/* Sidebar account menu */
+document.querySelectorAll('[data-profile-menu]').forEach((menu) => {
+    const trigger = menu.querySelector('[data-profile-toggle]');
+    const dropup = menu.querySelector('[data-profile-dropup]');
+    if (!trigger || !dropup) return;
+
+    const setOpen = (open, returnFocus = false) => {
+        menu.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+        dropup.setAttribute('aria-hidden', String(!open));
+        dropup.inert = !open;
+        if (!open && returnFocus) trigger.focus();
+    };
+
+    trigger.addEventListener('click', () => {
+        setOpen(trigger.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('click', (event) => {
+        if (trigger.getAttribute('aria-expanded') === 'true' && !menu.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+            setOpen(false, true);
+        }
+    });
+
+    menu.addEventListener('focusout', (event) => {
+        if (trigger.getAttribute('aria-expanded') === 'true' && !menu.contains(event.relatedTarget)) {
+            setOpen(false);
+        }
+    });
+});
 
 const chatPanel = document.querySelector('.rc-global-chat');
 const chatToggle = document.querySelector('[data-chat-toggle]');
@@ -133,6 +192,34 @@ if (chatPanel && chatToggle) {
     } catch (error) {
         // The chat remains closed when session storage is unavailable.
     }
+
+    const chatMessages = chatPanel.querySelector('[data-chat-messages]');
+    const clearChat = chatPanel.querySelector('[data-chat-clear]');
+
+    if (chatMessages && clearChat) {
+        const persistent = [...chatMessages.querySelectorAll('[data-chat-persistent]')]
+            .map((node) => node.cloneNode(true));
+
+        clearChat.addEventListener('click', async () => {
+            clearChat.disabled = true;
+
+            try {
+                await postJson(clearChat.dataset.endpoint, {});
+                chatMessages.replaceChildren(...persistent.map((node) => node.cloneNode(true)));
+                syncChatClear();
+                chatPanel.querySelector('[name="question"]')?.focus();
+            } catch (error) {
+                const bubble = el('div', 'rc-bubble rc-bubble-error rc-bubble-enter');
+                bubble.appendChild(el('p', '', error.message));
+                chatMessages.appendChild(bubble);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } finally {
+                clearChat.disabled = false;
+            }
+        });
+    }
+
+    syncChatClear();
 }
 
 /* Modals */
@@ -183,6 +270,78 @@ document.addEventListener('keydown', (event) => {
 const autoModal = modalRoots.find((modal) => modal.hasAttribute('data-auto-open'));
 if (autoModal) openModal(autoModal.dataset.modal);
 
+/* Bulk selection */
+document.querySelectorAll('[data-bulk-bar]').forEach((bar) => {
+    const group = bar.dataset.bulkBar;
+    const items = [...document.querySelectorAll(`[data-select-group="${group}"]`)];
+    const selectAll = bar.querySelector('[data-select-all]');
+    const count = bar.querySelector('[data-bulk-count]');
+    const deleteButton = bar.querySelector('[data-bulk-delete]');
+
+    const sync = () => {
+        const selected = items.filter((item) => item.checked).length;
+        if (count) count.textContent = `${selected} selected`;
+        if (deleteButton) deleteButton.disabled = selected === 0;
+        if (selectAll) {
+            selectAll.checked = selected > 0 && selected === items.length;
+            selectAll.indeterminate = selected > 0 && selected < items.length;
+        }
+    };
+
+    selectAll?.addEventListener('change', () => {
+        items.forEach((item) => {
+            item.checked = selectAll.checked;
+        });
+        sync();
+    });
+    items.forEach((item) => item.addEventListener('change', sync));
+    sync();
+});
+
+/* Delete confirmation */
+const confirmForm = document.querySelector('[data-confirm-form]');
+if (confirmForm) {
+    const confirmTitle = document.querySelector('[data-confirm-title]');
+    const confirmMessage = document.querySelector('[data-confirm-message]');
+    const confirmFields = confirmForm.querySelector('[data-confirm-fields]');
+
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-confirm-delete]');
+        if (!trigger) return;
+
+        confirmForm.action = trigger.dataset.confirmAction ?? '';
+        confirmFields?.replaceChildren();
+
+        let title = trigger.dataset.confirmTitle || 'Delete this item?';
+        let message = trigger.dataset.confirmMessage || 'This cannot be undone.';
+        const group = trigger.dataset.confirmBulkGroup;
+
+        if (group) {
+            const selected = [...document.querySelectorAll(`[data-select-group="${group}"]:checked`)];
+            if (selected.length === 0) return;
+
+            selected.forEach((checkbox) => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'ids[]';
+                input.value = checkbox.value;
+                confirmFields?.appendChild(input);
+            });
+
+            title = selected.length === 1 && trigger.dataset.confirmTitleOne
+                ? trigger.dataset.confirmTitleOne
+                : title.replace(':count', selected.length);
+            message = selected.length === 1 && trigger.dataset.confirmMessageOne
+                ? trigger.dataset.confirmMessageOne
+                : message;
+        }
+
+        if (confirmTitle) confirmTitle.textContent = title;
+        if (confirmMessage) confirmMessage.textContent = message;
+        openModal('confirm-delete');
+    });
+}
+
 /* Quiz modal subject/topic filtering */
 document.querySelectorAll('[data-quiz-form]').forEach((form) => {
     const select = form.querySelector('[data-quiz-subject]');
@@ -203,7 +362,7 @@ document.querySelectorAll('[data-quiz-form]').forEach((form) => {
     select.addEventListener('change', sync);
 });
 
-/* Ask Recall (dashboard chat + subject ask) */
+/* Ask Recall (dashboard chat) */
 const attachAskForm = (form) => {
     const isChat = form.dataset.chat === 'true';
     const input = form.querySelector('[name="question"]');
@@ -227,11 +386,11 @@ const attachAskForm = (form) => {
         let pending = null;
 
         if (isChat && messages) {
-            const userBubble = el('div', 'rc-bubble rc-bubble-user');
+            const userBubble = el('div', 'rc-bubble rc-bubble-user rc-bubble-enter');
             userBubble.appendChild(el('p', '', question));
             messages.appendChild(userBubble);
-            pending = el('div', 'rc-bubble rc-bubble-ai');
-            pending.appendChild(el('p', '', 'Thinking…'));
+            syncChatClear();
+            pending = buildTypingIndicator();
             messages.appendChild(pending);
             messages.scrollTop = messages.scrollHeight;
         } else if (resultBox) {
@@ -247,7 +406,7 @@ const attachAskForm = (form) => {
 
             if (isChat && messages) {
                 pending?.remove();
-                const bubble = el('div', 'rc-bubble rc-bubble-ai');
+                const bubble = el('div', 'rc-bubble rc-bubble-ai rc-bubble-enter');
                 bubble.appendChild(renderAnswerContent(data));
                 messages.appendChild(bubble);
                 messages.scrollTop = messages.scrollHeight;
@@ -258,7 +417,7 @@ const attachAskForm = (form) => {
         } catch (error) {
             if (isChat && messages) {
                 pending?.remove();
-                const bubble = el('div', 'rc-bubble rc-bubble-error');
+                const bubble = el('div', 'rc-bubble rc-bubble-error rc-bubble-enter');
                 bubble.appendChild(el('p', '', error.message));
                 messages.appendChild(bubble);
                 messages.scrollTop = messages.scrollHeight;
@@ -427,7 +586,7 @@ document.querySelectorAll('[data-notes-form]').forEach((form) => {
         }
         if (submit) {
             submit.disabled = true;
-            submit.textContent = 'Uploading…';
+            submit.textContent = form.dataset.savingLabel || 'Uploading…';
         }
     });
 });

@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Subject;
 use App\Models\User;
+use App\Services\NoteUploader;
 use App\Services\StudyStats;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -27,7 +29,7 @@ class SubjectController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, NoteUploader $uploader): RedirectResponse
     {
         $user = $request->user();
 
@@ -38,17 +40,28 @@ class SubjectController extends Controller
                 'max:100',
                 Rule::unique('subjects', 'name')->where('user_id', $user->user_id),
             ],
+            ...NoteUploader::fileRules(false),
         ], [
             'name.unique' => 'You already have a subject with that name.',
+            ...NoteUploader::fileMessages(),
         ]);
 
         $subject = $user->subjects()->create([
             'name' => trim($validated['name']),
         ]);
 
+        $status = 'Subject created.';
+        $files = $request->file('files', []);
+        $files = is_array($files) ? $files : [];
+
+        if ($files !== []) {
+            $result = $uploader->upload($subject, $files);
+            $status .= ' '.$uploader->statusMessage($result);
+        }
+
         return redirect()
             ->route('subjects.show', $subject)
-            ->with('status', 'Subject created.');
+            ->with('status', $status);
     }
 
     public function show(Request $request, Subject $subject, StudyStats $stats): View
@@ -114,6 +127,19 @@ class SubjectController extends Controller
         return redirect()
             ->route('subjects.show', $subject)
             ->with('status', 'Subject updated.');
+    }
+
+    public function destroy(Request $request, Subject $subject): RedirectResponse
+    {
+        $this->authorizeOwner($subject, $request->user());
+
+        $paths = $subject->notes()->pluck('file_path')->filter()->all();
+        $subject->delete();
+        Storage::disk('local')->delete($paths);
+
+        return redirect()
+            ->route('subjects.index')
+            ->with('status', 'Subject deleted.');
     }
 
     private function authorizeOwner(Subject $subject, User $user): void

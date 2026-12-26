@@ -1,0 +1,150 @@
+/* Dashboard */
+.rc-dash-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 20px;
+    align-items: start;
+}
+
+.rc-dash-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.rc-dash-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 20px;
+}
+
+.rc-get-started {
+    margin-bottom: 0;
+}
+
+.rc-steps {
+    display: flex;
+    flex-direction: column;
+}
+
+.rc-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.rc-step:first-child {
+    padding-top: 0;
+}
+
+.rc-step:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.rc-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--rc-blue-soft);
+    color: var(--rc-blue-text);
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.rc-step-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-step-copy h3 {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.rc-step-copy p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--rc-muted);
+}
+
+.rc-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.rc-list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.rc-list-row:first-child {
+    padding-top: 0;
+}
+
+.rc-list-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.rc-list-row-top {
+    align-items: flex-start;
+}
+
+.rc-list-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.rc-list-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--rc-ink);
+    text-decoration: none;
+}
+
+.rc-list-title:hover {
+    color: var(--rc-blue-text);
+}
+
+.rc-progress-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rc-progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.rc-progress-name {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.rc-progress-val {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--rc-muted);
+}
+

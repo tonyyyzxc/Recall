@@ -3,8 +3,6 @@
 @section('title', $subject->name)
 
 @section('content')
-    @inject('assistant', 'App\Services\StudyAssistant')
-
     <div class="rc-page">
         <nav class="rc-crumbs" aria-label="Breadcrumb">
             <a href="{{ route('subjects.index') }}">Subjects</a>
@@ -27,25 +25,6 @@
                 </a>
             </div>
         </header>
-
-        <section class="rc-card rc-pad rc-ask-box" aria-label="Ask about this subject">
-            <div class="rc-ask-head">
-                <span class="rc-chat-icon"><x-icon name="sparkles" /></span>
-                <div>
-                    <h2 class="rc-h2">Ask about {{ $subject->name }}</h2>
-                    <p class="rc-muted rc-small">Answers come from this subject's notes only.</p>
-                </div>
-            </div>
-            @unless ($assistant->isConfigured())
-                <p class="rc-muted rc-small">{{ \App\Services\StudyAssistant::MISSING_KEY_MESSAGE }}</p>
-            @endunless
-            <form class="rc-ask-form" data-ask-form data-endpoint="{{ route('subjects.ai.ask', $subject) }}">
-                <label class="rc-sr-only" for="subject-ask">Ask about {{ $subject->name }}</label>
-                <input id="subject-ask" name="question" class="rc-input" type="text" placeholder="Ask a question about this subject…" autocomplete="off" maxlength="2000" required>
-                <button class="rc-btn rc-btn-primary" type="submit">Ask Recall</button>
-            </form>
-            <div class="rc-ask-result" data-ask-result hidden></div>
-        </section>
 
         <section class="rc-stats rc-stats-4" aria-label="Subject summary">
             <article class="rc-card rc-stat">
@@ -109,12 +88,8 @@
                                         <tr>
                                             <td>
                                                 <a href="{{ route('topics.show', $topic) }}" class="rc-table-title">{{ $topic->name }}</a>
-                                                @if ($topic->status === 'pending')
-                                                    <span class="rc-pill rc-pill-amber">Pending</span>
-                                                    <form method="POST" action="{{ route('topics.approve', $topic) }}" class="rc-inline-action">
-                                                        @csrf
-                                                        <button type="submit" class="rc-link">Approve</button>
-                                                    </form>
+                                                @if ($topic->isSuggested())
+                                                    <span class="rc-pill rc-pill-blue">Suggested</span>
                                                 @endif
                                             </td>
                                             <td>
@@ -202,7 +177,7 @@
                     @else
                         <ul class="rc-file-rows">
                             @foreach ($notes as $note)
-                                <li>
+                                <li class="rc-file-row-item">
                                     <a href="{{ route('notes.show', $note) }}" class="rc-file-row">
                                         <span class="rc-file-icon"><x-icon name="file" /></span>
                                         <span class="rc-file-meta">
@@ -219,6 +194,16 @@
 
             </div>
         </div>
+
+        <x-danger-zone description="Deleting this subject permanently removes its topics, notes, uploaded files, quizzes, attempts, and mastery.">
+            <x-delete-button
+                :action="route('subjects.destroy', $subject)"
+                :title="'Delete '.$subject->name.'?'"
+                :message="'This permanently deletes the subject with its topics, notes, uploaded files, quizzes, attempts, and mastery.'"
+                label="Delete subject"
+                :aria-label="'Delete subject '.$subject->name"
+            />
+        </x-danger-zone>
 
         <div class="rc-modal" data-modal="edit-subject" @if ($autoOpenEdit) data-auto-open="true" @endif hidden>
             <div class="rc-modal-backdrop" data-modal-close></div>

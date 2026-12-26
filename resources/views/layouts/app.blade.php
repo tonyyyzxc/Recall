@@ -83,6 +83,7 @@
                 $chatUser = auth()->user();
                 $chatFirstName = \Illuminate\Support\Str::of($chatUser?->name ?? 'there')->trim()->explode(' ')->first();
                 $chatIsConfigured = app(\App\Services\StudyAssistant::class)->isConfigured();
+                $chatHistory = $chatUser ? \App\Models\ChatTurn::recentFor($chatUser) : collect();
             @endphp
 
             <aside id="global-recall-chat" class="rc-card rc-chat rc-global-chat" aria-label="Ask Recall" aria-hidden="true" inert>
@@ -90,22 +91,52 @@
                     <span class="rc-chat-icon"><x-icon name="sparkles" /></span>
                     <div>
                         <h2 class="rc-h2">Ask Recall</h2>
-                        <p class="rc-muted rc-small">Answers come from your notes</p>
+                        <p class="rc-muted rc-small">Notes first, then general answers</p>
                     </div>
+                    <button type="button" class="rc-chat-clear" data-chat-clear data-endpoint="{{ route('ai.chat.clear') }}" @if ($chatHistory->isEmpty()) hidden @endif>Clear</button>
                 </div>
                 <div class="rc-chat-messages" data-chat-messages>
-                    <div class="rc-bubble rc-bubble-ai">
-                        <p>Hi {{ $chatFirstName }} — ask me anything about your notes. I will show you where each answer comes from.</p>
+                    <div class="rc-bubble rc-bubble-ai" data-chat-persistent>
+                        <p>Hi {{ $chatFirstName }} — ask me anything, dawg. I'll use your notes when they help and answer generally otherwise.</p>
                     </div>
                     @unless ($chatIsConfigured)
-                        <div class="rc-bubble rc-bubble-ai rc-bubble-note">
+                        <div class="rc-bubble rc-bubble-ai rc-bubble-note" data-chat-persistent>
                             <p>{{ \App\Services\StudyAssistant::MISSING_KEY_MESSAGE }}</p>
                         </div>
                     @endunless
+                    @foreach ($chatHistory as $turn)
+                        @php
+                            $chatResponse = is_array($turn->response) ? $turn->response : [];
+                            $chatClaims = is_array($chatResponse['claims'] ?? null) ? $chatResponse['claims'] : [];
+                        @endphp
+                        <div class="rc-bubble rc-bubble-user">
+                            <p>{{ $turn->question }}</p>
+                        </div>
+                        <div class="rc-bubble rc-bubble-ai">
+                            <div class="rc-answer">
+                                @if (($chatResponse['mode'] ?? 'notes') === 'general')
+                                    <p>{{ $chatResponse['answer'] ?? '' }}</p>
+                                @else
+                                    @if (is_string($chatResponse['reply'] ?? null) && trim($chatResponse['reply']) !== '')
+                                        <p class="rc-chat-reply">{{ $chatResponse['reply'] }}</p>
+                                    @endif
+                                    <ul class="rc-claims">
+                                        @foreach ($chatClaims as $claim)
+                                            @continue (! is_array($claim))
+                                            <li class="rc-claim">
+                                                <p>{{ $claim['text'] ?? '' }}</p>
+                                                <span class="rc-cite">{{ $claim['note'] ?? '' }} · {{ \App\Services\NoteRetriever::pageRangeLabel($claim['page_start'] ?? null, $claim['page_end'] ?? null) }}</span>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
                 <form class="rc-chat-form" data-ask-form data-endpoint="{{ route('ai.ask') }}" data-chat="true">
                     <label class="rc-sr-only" for="global-dashboard-ask">Ask Recall a question</label>
-                    <input id="global-dashboard-ask" name="question" class="rc-input" type="text" placeholder="Ask about your notes…" autocomplete="off" maxlength="2000" required>
+                    <input id="global-dashboard-ask" name="question" class="rc-input" type="text" placeholder="Ask about your notes or anything…" autocomplete="off" maxlength="2000" required>
                     <button class="rc-send" type="submit" aria-label="Send question">
                         <x-icon name="send" />
                     </button>
@@ -118,6 +149,8 @@
         <x-icon name="sparkles" class="rc-chat-toggle-open" />
         <x-icon name="x" class="rc-chat-toggle-close" />
     </button>
+
+    @include('partials.delete-confirm-modal')
 
     @stack('scripts')
 </body>

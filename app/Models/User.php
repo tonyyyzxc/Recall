@@ -53,4 +53,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Mastery::class, 'user_id', 'user_id');
     }
+
+    public function chatTurns(): HasMany
+    {
+        return $this->hasMany(ChatTurn::class, 'user_id', 'user_id');
+    }
 }

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Attempt;
+use App\Models\ChatTurn;
 use App\Models\Mastery;
 use App\Models\Note;
 use App\Models\NoteSection;
@@ -67,9 +68,41 @@ class AiAndStudyPagesTest extends TestCase
     {
         config(['services.groq.key' => 'test-key']);
         Http::fake([
+            'api.groq.com/*' => Http::response([
+                'choices' => [['message' => ['content' => json_encode([
+                    'mode' => 'notes',
+                    'reply' => 'Cells are the basic unit of life, dawg.',
+                    'claims' => [
+                        ['text' => 'Cells are the basic unit of life.', 'source' => 'S1'],
+                        ['text' => 'Outside knowledge claim.', 'source' => 'S99'],
+                    ],
+                ])]]],
+            ], 200),
+        ]);
+
+        $user = User::factory()->create();
+        $subject = Subject::create(['user_id' => $user->user_id, 'name' => 'Biology']);
+        $this->makeNote($user, $subject, 'bio.txt', 'Cells are the basic unit of life.');
+
+        $this->actingAs($user)
+            ->postJson(route('ai.ask'), ['question' => 'What is a cell?'])
+            ->assertOk()
+            ->assertJsonPath('mode', 'notes')
+            ->assertJsonPath('reply', 'Cells are the basic unit of life, dawg.')
+            ->assertJsonCount(1, 'claims')
+            ->assertJsonPath('claims.0.text', 'Cells are the basic unit of life.')
+            ->assertJsonPath('claims.0.note', 'bio.txt')
+            ->assertJsonPath('claims.0.page_start', 1)
+            ->assertJsonPath('claims.0.page_end', 1)
+            ->assertJsonPath('answer', null);
+    }
+
+    public function test_ask_recall_notes_without_reply_still_returns_cited_claims(): void
+    {
+        config(['services.groq.key' => 'test-key']);
+        Http::fake([
             'api.groq.com/*' => Http::response($this->claimsResponse([
                 ['text' => 'Cells are the basic unit of life.', 'source' => 'S1'],
-                ['text' => 'Outside knowledge claim.', 'source' => 'S99'],
             ]), 200),
         ]);
 
@@ -80,67 +113,227 @@ class AiAndStudyPagesTest extends TestCase
         $this->actingAs($user)
             ->postJson(route('ai.ask'), ['question' => 'What is a cell?'])
             ->assertOk()
-            ->assertJsonCount(1, 'claims')
+            ->assertJsonPath('mode', 'notes')
+            ->assertJsonPath('reply', null)
             ->assertJsonPath('claims.0.text', 'Cells are the basic unit of life.')
-            ->assertJsonPath('claims.0.note', 'bio.txt')
-            ->assertJsonPath('claims.0.page_start', 1)
-            ->assertJsonPath('claims.0.page_end', 1)
             ->assertJsonPath('answer', null);
     }
 
-    public function test_ask_recall_without_notes_does_not_call_ai(): void
+    public function test_ask_recall_notes_reply_requires_a_valid_citation(): void
     {
         config(['services.groq.key' => 'test-key']);
-        Http::fake();
+        Http::fake([
+            'api.groq.com/*' => Http::response([
+                'choices' => [['message' => ['content' => json_encode([
+                    'mode' => 'notes',
+                    'reply' => 'Uncited answer.',
+                    'claims' => [['text' => 'Outside knowledge claim.', 'source' => 'S99']],
+                ])]]],
+            ], 200),
+        ]);
+
         $user = User::factory()->create();
+        $subject = Subject::create(['user_id' => $user->user_id, 'name' => 'Biology']);
+        $this->makeNote($user, $subject, 'bio.txt', 'Cells are the basic unit of life.');
 
         $this->actingAs($user)
             ->postJson(route('ai.ask'), ['question' => 'What is a cell?'])
             ->assertStatus(422)
-            ->assertJson([
-                'message' => 'Your notes do not cover this yet. Add notes first.',
-                'missing_key' => false,
-            ]);
-
-        Http::assertNothingSent();
+            ->assertJsonPath('message', 'The AI response could not be read. Please try again.');
     }
 
-    public function test_subject_ask_only_sends_notes_from_that_subject(): void
+    public function test_ask_recall_without_notes_answers_generally_without_citations(): void
     {
         config(['services.groq.key' => 'test-key']);
         Http::fake([
-            'api.groq.com/*' => Http::response($this->claimsResponse([
-                ['text' => 'Cells are the basic unit of life.', 'source' => 'S1'],
-            ]), 200),
+            'api.groq.com/*' => Http::response([
+                'choices' => [['message' => ['content' => json_encode([
+                    'mode' => 'general',
+                    'answer' => 'Hi! I am ready to help.',
+                    'claims' => [['text' => 'Fake claim.', 'source' => 'S99']],
+                ])]]],
+            ], 200),
         ]);
 
         $user = User::factory()->create();
-        $biology = Subject::create(['user_id' => $user->user_id, 'name' => 'Biology']);
-        $history = Subject::create(['user_id' => $user->user_id, 'name' => 'History']);
-        $this->makeNote($user, $biology, 'biology.txt', 'Cells are the basic unit of life.');
-        $this->makeNote($user, $history, 'history.txt', 'The treaty was signed in 1919.');
 
         $this->actingAs($user)
-            ->postJson(route('subjects.ai.ask', $biology), ['question' => 'What is a cell?'])
+            ->postJson(route('ai.ask'), ['question' => 'hi?'])
             ->assertOk()
-            ->assertJsonPath('claims.0.note', 'biology.txt');
+            ->assertJsonPath('mode', 'general')
+            ->assertJsonPath('answer', 'Hi! I am ready to help.')
+            ->assertJsonPath('claims', []);
 
         Http::assertSent(function ($request) {
-            $prompt = $request['messages'][1]['content'];
+            $systemMessage = collect($request['messages'])->first()['content'];
+            $userMessage = collect($request['messages'])->last()['content'];
 
-            return str_contains($prompt, 'biology.txt') && ! str_contains($prompt, 'history.txt');
+            return str_contains($userMessage, 'hi?')
+                && str_contains($userMessage, '(no note excerpts matched)')
+                && str_contains($systemMessage, 'friendly study buddy')
+                && str_contains($systemMessage, '1 to 3 natural sentences')
+                && str_contains($systemMessage, 'dawg')
+                && str_contains($systemMessage, 'Sir raul');
         });
     }
 
-    public function test_subject_ask_is_scoped_to_owner(): void
+    public function test_ask_recall_keeps_recent_history_and_sends_followup_context(): void
     {
-        $owner = User::factory()->create();
-        $other = User::factory()->create();
-        $subject = Subject::create(['user_id' => $owner->user_id, 'name' => 'Biology']);
+        config(['services.groq.key' => 'test-key']);
+        $requests = [];
+        $calls = 0;
 
-        $this->actingAs($other)
-            ->postJson(route('subjects.ai.ask', $subject), ['question' => 'What is a cell?'])
-            ->assertNotFound();
+        Http::fake(function ($request) use (&$requests, &$calls) {
+            $requests[] = $request;
+            $calls++;
+            $payload = $calls === 1
+                ? ['mode' => 'notes', 'reply' => 'Every living thing is made of cells.', 'claims' => [['text' => 'Cells are the basic unit of life.', 'source' => 'S1']]]
+                : ['mode' => 'general', 'answer' => 'Most cells divide by mitosis.'];
+
+            return Http::response([
+                'choices' => [['message' => ['content' => json_encode($payload)]]],
+            ], 200);
+        });
+
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+        $subject = Subject::create(['user_id' => $user->user_id, 'name' => 'Biology']);
+        $this->makeNote($user, $subject, 'bio.txt', 'Cells are the basic unit of life.');
+        ChatTurn::create([
+            'user_id' => $other->user_id,
+            'question' => 'Other user question',
+            'response' => ['mode' => 'general', 'claims' => [], 'answer' => 'Other answer'],
+        ]);
+
+        $this->actingAs($user)
+            ->postJson(route('ai.ask'), ['question' => 'What is a cell?'])
+            ->assertOk()
+            ->assertJsonPath('mode', 'notes');
+
+        $this->actingAs($user)
+            ->postJson(route('ai.ask'), ['question' => 'How do they divide?'])
+            ->assertOk()
+            ->assertJsonPath('mode', 'general')
+            ->assertJsonPath('answer', 'Most cells divide by mitosis.');
+
+        $this->assertCount(2, $requests);
+        $followupMessages = $requests[1]['messages'];
+        $this->assertCount(4, $followupMessages);
+        $this->assertSame('user', $followupMessages[1]['role']);
+        $this->assertSame('What is a cell?', $followupMessages[1]['content']);
+        $this->assertSame('assistant', $followupMessages[2]['role']);
+        $this->assertSame('Every living thing is made of cells.', $followupMessages[2]['content']);
+
+        $stored = ChatTurn::where('user_id', $user->user_id)->orderBy('id')->get();
+        $this->assertCount(2, $stored);
+        $this->assertSame('What is a cell?', $stored[0]->question);
+        $this->assertSame('How do they divide?', $stored[1]->question);
+        $this->assertSame('general', $stored[1]->response['mode']);
+        $this->assertSame('Most cells divide by mitosis.', $stored[1]->response['answer']);
+        $this->assertDatabaseHas('chat_turns', ['user_id' => $other->user_id, 'question' => 'Other user question']);
+    }
+
+    public function test_ask_recall_keeps_only_the_latest_ten_turns_per_user(): void
+    {
+        config(['services.groq.key' => 'test-key']);
+        Http::fake([
+            'api.groq.com/*' => Http::response([
+                'choices' => [['message' => ['content' => json_encode(['mode' => 'general', 'answer' => 'Sure thing.'])]]],
+            ], 200),
+        ]);
+
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+
+        for ($index = 1; $index <= 10; $index++) {
+            ChatTurn::create([
+                'user_id' => $user->user_id,
+                'question' => "Old question {$index}",
+                'response' => ['mode' => 'general', 'claims' => [], 'answer' => "Old answer {$index}"],
+            ]);
+        }
+
+        ChatTurn::create([
+            'user_id' => $other->user_id,
+            'question' => 'Other user question',
+            'response' => ['mode' => 'general', 'claims' => [], 'answer' => 'Other answer'],
+        ]);
+
+        $this->actingAs($user)
+            ->postJson(route('ai.ask'), ['question' => 'Newest question'])
+            ->assertOk();
+
+        $turns = ChatTurn::where('user_id', $user->user_id)->orderBy('id')->get();
+        $this->assertCount(10, $turns);
+        $this->assertSame('Old question 2', $turns->first()->question);
+        $this->assertSame('Newest question', $turns->last()->question);
+        $this->assertDatabaseCount('chat_turns', 11);
+    }
+
+    public function test_ask_recall_history_is_rendered_and_can_be_cleared(): void
+    {
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+        $history = [
+            [
+                'question' => 'What is a cell?',
+                'response' => [
+                    'mode' => 'notes',
+                    'reply' => 'Cells are the building blocks of life, dawg.',
+                    'claims' => [[
+                        'text' => 'Cells are the basic unit of life.',
+                        'note' => 'bio.txt',
+                        'page_start' => 1,
+                        'page_end' => 1,
+                    ]],
+                    'answer' => null,
+                ],
+            ],
+            [
+                'question' => 'hi?',
+                'response' => [
+                    'mode' => 'general',
+                    'claims' => [],
+                    'answer' => 'Hi! Ask me anything.',
+                ],
+            ],
+        ];
+
+        foreach ($history as $turn) {
+            ChatTurn::create([
+                'user_id' => $user->user_id,
+                'question' => $turn['question'],
+                'response' => $turn['response'],
+            ]);
+        }
+
+        ChatTurn::create([
+            'user_id' => $other->user_id,
+            'question' => 'Other user question',
+            'response' => ['mode' => 'general', 'claims' => [], 'answer' => 'Other answer'],
+        ]);
+
+        $this->actingAs($user)
+            ->flushSession()
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('What is a cell?')
+            ->assertSee('Cells are the building blocks of life, dawg.')
+            ->assertSee('Cells are the basic unit of life.')
+            ->assertSee('bio.txt · page 1')
+            ->assertDontSee('Not from your notes')
+            ->assertSee('Hi! Ask me anything.')
+            ->assertSee('ask me anything, dawg')
+            ->assertDontSee('Other user question')
+            ->assertSee('data-chat-clear', false);
+
+        $this->actingAs($user)
+            ->postJson(route('ai.chat.clear'))
+            ->assertOk()
+            ->assertJson(['cleared' => true]);
+
+        $this->assertDatabaseMissing('chat_turns', ['user_id' => $user->user_id]);
+        $this->assertDatabaseHas('chat_turns', ['user_id' => $other->user_id, 'question' => 'Other user question']);
     }
 
     public function test_topic_explanation_is_stored_with_citations_and_shown(): void

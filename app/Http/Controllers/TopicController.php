@@ -63,14 +63,16 @@ class TopicController extends Controller
             ->with('status', 'Topic added.');
     }
 
-    public function approve(Request $request, Topic $topic): RedirectResponse
+    public function destroy(Request $request, Topic $topic): RedirectResponse
     {
         $subject = $topic->subject;
         abort_if($subject === null || $subject->user_id !== $request->user()->user_id, 404);
 
-        $topic->update(['status' => 'approved']);
+        $topic->delete();
 
-        return back()->with('status', 'Topic approved.');
+        return redirect()
+            ->route('subjects.show', $subject)
+            ->with('status', 'Topic deleted.');
     }
 
     public function explain(Topic $topic, StudyAssistant $assistant): RedirectResponse

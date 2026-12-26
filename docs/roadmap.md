@@ -28,7 +28,7 @@ Implemented:
 - Laravel 12 project with PostgreSQL configuration, Vite 8, and Tailwind CSS 4.
 - Environment template, migrations for users and the study schema, and PostgreSQL defaults.
 - Custom session authentication (login, registration, logout) using the `user_id`/`password_hash` user schema.
-- Subject create and update, topic creation, note upload and metadata, and ownership checks across study records.
+- Subject create and update (with optional note uploads at creation), topic creation, note upload and metadata, and ownership checks across study records.
 
 ## Phase 3: Real document management — Partial
 
@@ -37,29 +37,30 @@ Implemented:
 - Private local file storage under per-user note paths.
 - Upload validation for PDF, PPTX, DOCX, TXT, and MD files (up to 20 files, 50 MB each).
 - Note metadata, processing status, and topic assignment.
-- Text extraction for TXT and MD notes, split into ordered sections.
+- Text extraction for TXT, MD, PDF, PPTX, and DOCX notes, split into ordered sections with PDF page and PPTX slide references (DOCX uses page 1).
+- Delete controls for subjects, topics, notes, and quizzes: danger zones on detail pages and quiz results, per-page bulk selection on the quizzes index, confirmation, ownership checks, and stored-file cleanup.
 
 Remaining:
 
-- Text and page-reference extraction for PDF, PPTX, and DOCX files.
-- Real page ranges instead of the current 1–1 section range.
+- OCR for scanned PDFs without a text layer.
 - A document review workspace with page navigation, zoom, highlighting, and a later PDF viewer.
-- File library features such as search, filtering, delete, and archive.
+- File library features such as search, filtering, and archive.
 
 ## Phase 4: AI study features — Partial
 
 Implemented:
 
 - Server-side Groq integration through `GroqClient` and `StudyAssistant`.
-- Sourced Ask Recall across notes, including dashboard/global, subject, and note contexts.
+- Sourced Ask Recall across notes, including dashboard/global, subject, and note contexts; the global chat also gives general answers and keeps the last 10 conversation turns in the account.
 - Note actions: summarize, key ideas, explain simpler, and ask, with claims cited to note excerpts.
+- Auto-generated structured study notes and suggested topics from uploaded notes when AI is configured. Upload summaries use overview paragraphs, headings, paragraphs, lists, key terms, and source tables only when the material has clear tabular content, with inline source citations.
 - Topic explanations generated from a subject's notes and persisted on the topic.
-- Structured-output validation for AI claims and generated quizzes: quiz JSON is strict, while invalid claims are dropped.
+- Structured-output validation for AI study notes, claims, and generated quizzes: unknown citations and malformed table rows are dropped, while quiz JSON is strict.
 - AI quiz generation with source excerpt tracking.
 
 Remaining:
 
-- Stored document insight models for summaries and highlights with page references.
+- Stored document insight models for highlights with page references.
 - A dedicated highlights/passage library and document-level processing status workflow.
 - A provider interface so another AI provider can be added without changing feature code.
 - Asynchronous AI processing for larger documents.
@@ -116,9 +117,9 @@ Not implemented yet:
 | Criterion | Status | Notes |
 | --- | --- | --- |
 | Create a subject | Done | Subjects can be created and updated. |
-| Upload a private PDF | Partial | Private upload works; PDF text extraction does not. |
-| Wait for processing | Planned | Processing is synchronous and only TXT/MD extract text. |
-| Read a generated summary | Partial | Works for TXT/MD notes with citations. |
+| Upload a private PDF | Partial | Private upload and text-layer PDF extraction work; scanned PDFs are not OCR'd. |
+| Wait for processing | Partial | Processing is synchronous; TXT/MD/PDF/PPTX/DOCX extract text and upload AI analysis runs inline. |
+| Read a generated summary | Done | Structured, cited study notes are generated on upload for extracted notes; on-demand note actions return cited claims. |
 | View important highlighted passages | Partial | Cited claims and key ideas exist; there is no dedicated highlight/passage view yet. |
 | Generate a quiz with a chosen number of questions | Done | Multiple-choice and identification questions. |
 | Answer multiple-choice and identification questions | Done | Checking with feedback and near-miss handling. |

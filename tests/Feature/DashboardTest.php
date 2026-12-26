@@ -98,4 +98,42 @@ class DashboardTest extends TestCase
             ->assertDontSee('Get started')
             ->assertDontSee('Nothing due yet.');
     }
+
+    public function test_sidebar_profile_menu_contains_theme_toggle_and_sign_out(): void
+    {
+        $user = User::factory()->create(['name' => 'Alex Rivera']);
+
+        $html = $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->getContent();
+
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($html);
+        $xpath = new \DOMXPath($dom);
+
+        $menus = $xpath->query('//*[@data-profile-menu]');
+        $this->assertCount(1, $menus);
+
+        $menu = $menus->item(0);
+        $trigger = $xpath->query('.//button[@data-profile-toggle]', $menu)->item(0);
+        $dropup = $xpath->query('.//*[@data-profile-dropup]', $menu)->item(0);
+
+        $this->assertNotNull($trigger);
+        $this->assertNotNull($dropup);
+        $this->assertSame('sidebar-profile-menu', $trigger->getAttribute('aria-controls'));
+        $this->assertSame('false', $trigger->getAttribute('aria-expanded'));
+        $this->assertSame('sidebar-profile-menu', $dropup->getAttribute('id'));
+        $this->assertSame('true', $dropup->getAttribute('aria-hidden'));
+        $this->assertTrue($dropup->hasAttribute('inert'));
+
+        $this->assertSame(1, $xpath->query('.//*[@data-recall-theme-toggle]', $dropup)->length);
+        $this->assertSame(
+            1,
+            $xpath->query(
+                './/form[@action="'.route('logout').'"]//button[@type="submit"]',
+                $dropup
+            )->length
+        );
+    }
 }

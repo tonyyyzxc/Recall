@@ -31,28 +31,35 @@
     </nav>
 
     <div class="rc-sidebar-bottom">
-        <button type="button" class="rc-theme-row" data-recall-theme-toggle aria-label="Toggle dark mode">
-            <span class="rc-theme-row-icon">
-                <x-icon name="moon" class="rc-theme-moon" />
-                <x-icon name="sun" class="rc-theme-sun" />
-            </span>
-            <span class="rc-theme-row-label">Toggle theme</span>
-        </button>
-
-        <div class="rc-user-card">
-            <span class="rc-avatar" aria-hidden="true">{{ $initials }}</span>
-            <span class="rc-user-meta">
-                <span class="rc-user-name">{{ $user->name }}</span>
-                <span class="rc-user-plan">Free plan</span>
-            </span>
-        </div>
-
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit" class="rc-signout">
-                <x-icon name="logout" />
-                Sign out
+        <div class="rc-profile" data-profile-menu>
+            <button type="button" class="rc-user-card rc-profile-trigger" data-profile-toggle aria-expanded="false" aria-controls="sidebar-profile-menu" aria-label="Account menu for {{ $user->name }}">
+                <span class="rc-avatar" aria-hidden="true">{{ $initials }}</span>
+                <span class="rc-user-meta">
+                    <span class="rc-user-name">{{ $user->name }}</span>
+                    <span class="rc-user-plan">Free plan</span>
+                </span>
+                <span class="rc-profile-chevron" aria-hidden="true">
+                    <x-icon name="chevron-right" />
+                </span>
             </button>
-        </form>
+
+            <div id="sidebar-profile-menu" class="rc-profile-dropup" data-profile-dropup aria-hidden="true" inert>
+                <button type="button" class="rc-theme-row" data-recall-theme-toggle aria-label="Toggle dark mode">
+                    <span class="rc-theme-row-icon">
+                        <x-icon name="moon" class="rc-theme-moon" />
+                        <x-icon name="sun" class="rc-theme-sun" />
+                    </span>
+                    <span class="rc-theme-row-label">Toggle theme</span>
+                </button>
+
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="rc-signout">
+                        <x-icon name="logout" />
+                        Sign out
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 </aside>

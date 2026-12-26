@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Attempt;
+use App\Models\Mastery;
 use App\Models\Note;
 use App\Models\NoteSection;
 use App\Models\Question;
@@ -337,8 +339,151 @@ class QuizTest extends TestCase
         ]);
 
         $this->actingAs($other)->get(route('quizzes.show', $quiz))->assertNotFound();
+        $this->actingAs($other)->delete(route('quizzes.destroy', $quiz))->assertNotFound();
+        $this->actingAs($other)->delete(route('quizzes.bulk-destroy'), ['ids' => [$quiz->id]])->assertNotFound();
+        $this->assertDatabaseHas('quizzes', ['id' => $quiz->id]);
         $this->actingAs($other)->postJson(route('quizzes.check', $quiz), ['question_id' => $question->id, 'answer' => 'Cell'])->assertNotFound();
         $this->actingAs($other)->post(route('quizzes.attempts.store', $quiz), ['answers' => []])->assertNotFound();
+    }
+
+    public function test_user_can_delete_a_quiz_with_its_questions_and_attempts(): void
+    {
+        [$user, $subject, $topic] = $this->studyFixture();
+        $other = User::factory()->create();
+        $quiz = $this->makeQuiz($user, $subject);
+        $question = Question::create([
+            'quiz_id' => $quiz->id,
+            'topic_id' => $topic->id,
+            'type' => 'identification',
+            'question' => 'What is the basic unit of life?',
+            'correct_answer' => 'Cell',
+            'order_index' => 0,
+        ]);
+        $attempt = Attempt::create([
+            'user_id' => $user->user_id,
+            'quiz_id' => $quiz->id,
+            'subject_id' => $subject->id,
+            'total_questions' => 1,
+            'correct_count' => 1,
+            'completed_at' => now(),
+        ]);
+        $mastery = Mastery::create([
+            'user_id' => $user->user_id,
+            'subject_id' => $subject->id,
+            'topic_id' => $topic->id,
+            'attempts_count' => 1,
+            'correct_count' => 1,
+            'score' => 100,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('quizzes.index'))
+            ->assertSee('data-bulk-bar="quizzes"', false)
+            ->assertSee('data-confirm-action="'.route('quizzes.bulk-destroy').'"', false)
+            ->assertSee('data-select-group="quizzes"', false)
+            ->assertDontSee('data-confirm-action="'.route('quizzes.destroy', $quiz).'"', false);
+        $this->actingAs($user)
+            ->get(route('quizzes.show', $quiz))
+            ->assertSee('Delete quiz')
+            ->assertSee('Danger zone')
+            ->assertSee('data-confirm-action="'.route('quizzes.destroy', $quiz).'"', false);
+        $this->actingAs($user)
+            ->get(route('quizzes.show', ['quiz' => $quiz->id, 'result' => $attempt->id]))
+            ->assertSee('Delete quiz')
+            ->assertSee('Danger zone')
+            ->assertSee('data-confirm-action="'.route('quizzes.destroy', $quiz).'"', false);
+
+        $this->actingAs($other)->delete(route('quizzes.destroy', $quiz))->assertNotFound();
+        $this->assertDatabaseHas('quizzes', ['id' => $quiz->id]);
+
+        $this->actingAs($user)
+            ->delete(route('quizzes.destroy', $quiz))
+            ->assertRedirect(route('quizzes.index'))
+            ->assertSessionHas('status', 'Quiz deleted.');
+
+        $this->assertDatabaseMissing('quizzes', ['id' => $quiz->id]);
+        $this->assertDatabaseMissing('questions', ['id' => $question->id]);
+        $this->assertDatabaseMissing('attempts', ['id' => $attempt->id]);
+        $this->assertDatabaseHas('mastery', ['id' => $mastery->id]);
+    }
+
+    public function test_user_can_bulk_delete_quizzes_with_their_questions_and_attempts(): void
+    {
+        [$user, $subject, $topic] = $this->studyFixture();
+        $other = User::factory()->create();
+        $otherSubject = Subject::create(['user_id' => $other->user_id, 'name' => 'Biology']);
+        $first = $this->makeQuiz($user, $subject);
+        $second = $this->makeQuiz($user, $subject);
+        $kept = $this->makeQuiz($user, $subject);
+        $otherQuiz = $this->makeQuiz($other, $otherSubject);
+        $firstQuestion = Question::create([
+            'quiz_id' => $first->id,
+            'topic_id' => $topic->id,
+            'type' => 'identification',
+            'question' => 'First question?',
+            'correct_answer' => 'Cell',
+            'order_index' => 0,
+        ]);
+        $secondQuestion = Question::create([
+            'quiz_id' => $second->id,
+            'topic_id' => $topic->id,
+            'type' => 'identification',
+            'question' => 'Second question?',
+            'correct_answer' => 'Nucleus',
+            'order_index' => 0,
+        ]);
+        $firstAttempt = Attempt::create([
+            'user_id' => $user->user_id,
+            'quiz_id' => $first->id,
+            'subject_id' => $subject->id,
+            'total_questions' => 1,
+            'correct_count' => 1,
+            'completed_at' => now(),
+        ]);
+        $secondAttempt = Attempt::create([
+            'user_id' => $user->user_id,
+            'quiz_id' => $second->id,
+            'subject_id' => $subject->id,
+            'total_questions' => 1,
+            'correct_count' => 0,
+            'completed_at' => now(),
+        ]);
+        $mastery = Mastery::create([
+            'user_id' => $user->user_id,
+            'subject_id' => $subject->id,
+            'topic_id' => $topic->id,
+            'attempts_count' => 2,
+            'correct_count' => 1,
+            'score' => 50,
+        ]);
+
+        $this->actingAs($user)
+            ->delete(route('quizzes.bulk-destroy'), ['ids' => [$first->id, $otherQuiz->id]])
+            ->assertNotFound();
+        $this->assertDatabaseHas('quizzes', ['id' => $first->id]);
+
+        $this->actingAs($user)
+            ->delete(route('quizzes.bulk-destroy'), ['ids' => [$first->id, $second->id]])
+            ->assertRedirect(route('quizzes.index'))
+            ->assertSessionHas('status', '2 quizzes deleted.');
+
+        $this->assertDatabaseMissing('quizzes', ['id' => $first->id]);
+        $this->assertDatabaseMissing('quizzes', ['id' => $second->id]);
+        $this->assertDatabaseMissing('questions', ['id' => $firstQuestion->id]);
+        $this->assertDatabaseMissing('questions', ['id' => $secondQuestion->id]);
+        $this->assertDatabaseMissing('attempts', ['id' => $firstAttempt->id]);
+        $this->assertDatabaseMissing('attempts', ['id' => $secondAttempt->id]);
+        $this->assertDatabaseHas('quizzes', ['id' => $kept->id]);
+        $this->assertDatabaseHas('quizzes', ['id' => $otherQuiz->id]);
+        $this->assertDatabaseHas('mastery', ['id' => $mastery->id]);
+
+        $this->actingAs($user)
+            ->delete(route('quizzes.bulk-destroy'), ['ids' => [$kept->id]])
+            ->assertRedirect(route('quizzes.index'))
+            ->assertSessionHas('status', 'Quiz deleted.');
+        $this->assertDatabaseMissing('quizzes', ['id' => $kept->id]);
+        $this->assertDatabaseHas('quizzes', ['id' => $otherQuiz->id]);
+        $this->assertDatabaseHas('mastery', ['id' => $mastery->id]);
     }
 
     private function makeQuiz(User $user, Subject $subject): Quiz
